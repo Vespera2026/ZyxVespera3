@@ -1,0 +1,4858 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>张誉馨 · Vespera</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Montserrat:wght@300;400;500;600;700&family=Lato:wght@300;400;700&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============ 全局重置与变量 ============ */
+  :root {
+    --c-yellow: #F5A623;
+    --c-green: #59A14F;
+    --c-blue: #4D79A7;
+    --c-text: #2D3436;
+    --c-card-bg: rgba(255, 255, 255, 0.6);
+    /* 全局暖米色基调：温润如玉的高级杂志感 */
+    --bg-cream: #F5F2EB;
+    --bg-cream-deep: #EFEAE0;
+    --c-ink: #1A1A1A;
+    --c-gold: #C5A065;
+    --c-gold-light: #D4B57A;
+    --c-mute: #888888;
+    /* 纸张噪点纹理（5%-8% 透明度，模拟高级宣纸触感） */
+    --paper-noise:
+      radial-gradient(circle at 12% 22%, rgba(120, 100, 60, 0.045) 0, transparent 1.2px),
+      radial-gradient(circle at 38% 62%, rgba(120, 100, 60, 0.04) 0, transparent 1.2px),
+      radial-gradient(circle at 71% 27%, rgba(120, 100, 60, 0.045) 0, transparent 1.2px),
+      radial-gradient(circle at 88% 73%, rgba(120, 100, 60, 0.04) 0, transparent 1.2px),
+      radial-gradient(circle at 55% 91%, rgba(120, 100, 60, 0.04) 0, transparent 1.2px),
+      radial-gradient(circle at 22% 44%, rgba(120, 100, 60, 0.035) 0, transparent 1.2px);
+    --paper-noise-size: 28px 28px, 32px 32px, 26px 26px, 30px 30px, 34px 34px, 24px 24px;
+    --hero-gradient: var(--bg-cream);
+    --font-serif: 'Playfair Display', 'Noto Serif SC', Georgia, 'Times New Roman', serif;
+    --font-sans: system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', 'Courier New', monospace;
+    --ease-door: cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  /* ============ 图片加载失败优雅降级 ============ */
+  img.image-fallback {
+    background:
+      linear-gradient(135deg, rgba(245, 166, 35, 0.15) 0%, rgba(89, 161, 79, 0.12) 100%);
+    border: 1px dashed rgba(89, 161, 79, 0.5) !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--c-green);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    position: relative;
+  }
+  img.image-fallback::before {
+    content: attr(data-fallback-text) ' ⟶ ' attr(data-src);
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8px;
+    color: var(--c-blue);
+    line-height: 1.4;
+    font-weight: 500;
+  }
+  img.image-fallback.avatar-fallback {
+    background:
+      radial-gradient(circle at 35% 30%, #FFD27A, #F5A623 55%, #B57314);
+    border: 2px solid rgba(255, 255, 255, 0.8) !important;
+  }
+  img.image-fallback.avatar-fallback::before {
+    content: attr(data-fallback-text);
+    color: #FFF;
+    font-size: 28px;
+    font-family: var(--font-serif);
+    letter-spacing: 0.1em;
+  }
+
+  /* 网络异常提示横幅 */
+  .network-banner {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: linear-gradient(90deg, #F5A623, #FF8C42);
+    color: #fff;
+    text-align: center;
+    padding: 10px 20px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    z-index: 10001;
+    transform: translateY(-100%);
+    transition: transform 0.5s var(--ease-door);
+    box-shadow: 0 4px 20px rgba(245, 166, 35, 0.4);
+  }
+  .network-banner.show { transform: translateY(0); }
+  .network-banner button {
+    margin-left: 14px;
+    background: rgba(255, 255, 255, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: #fff;
+    padding: 4px 14px;
+    border-radius: 16px;
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    transition: background 0.3s;
+  }
+  .network-banner button:hover { background: rgba(255, 255, 255, 0.45); }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--c-text);
+    background-color: var(--bg-cream);
+    background-image: var(--paper-noise);
+    background-size: var(--paper-noise-size);
+    overflow-x: hidden;
+    line-height: 1.6;
+    cursor: default;
+  }
+
+  /* 自定义光标 */
+  .cursor-glow {
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(197, 160, 101, 0.12) 0%, rgba(197, 160, 101, 0) 70%);
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: opacity 0.3s ease;
+    mix-blend-mode: multiply;
+  }
+
+  /* 阅读进度条：右侧极细浅金色，随滚动移动 */
+  .reading-progress {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 3px;
+    height: 100vh;
+    background: rgba(184, 149, 65, 0.08);
+    z-index: 9998;
+    pointer-events: none;
+  }
+  .reading-progress-bar {
+    width: 100%;
+    height: 0%;
+    background: linear-gradient(180deg, rgba(197, 160, 101, 0.4) 0%, rgba(184, 149, 65, 0.85) 100%);
+    border-radius: 0 0 2px 2px;
+    transition: height 0.1s linear;
+    box-shadow: 0 0 8px rgba(197, 160, 101, 0.4);
+  }
+
+  /* ============ Section 1: Hero ============ */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-cream);
+    background-image: var(--paper-noise);
+    background-size: var(--paper-noise-size);
+    position: relative;
+    overflow: hidden;
+    padding: 60px 20px;
+  }
+
+  /* 漂浮光斑：已废弃，保留元素以兼容旧 HTML 但隐藏 */
+  .light-blob {
+    display: none;
+  }
+  .blob-1, .blob-2, .blob-3 { display: none; }
+
+  @keyframes floatBlob1 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(80px, 60px) scale(1.1); }
+  }
+  @keyframes floatBlob2 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-100px, -50px) scale(1.15); }
+  }
+  @keyframes floatBlob3 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-60px, 80px) scale(0.9); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .name-cn {
+    font-family: 'Noto Serif SC', 'Source Han Serif SC', 'STSong', 'SimSun', 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(48px, 8vw, 88px);
+    color: #1A1A1A;
+    letter-spacing: 0.15em;
+    line-height: 1.1;
+    text-shadow: 0 2px 8px rgba(45, 36, 24, 0.08);
+    animation: fadeInUp 1.2s var(--ease-door) both;
+  }
+
+  .name-en {
+    font-family: 'Dancing Script', 'Playfair Display', cursive;
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(28px, 4.8vw, 52px);
+    color: #C5A065;
+    margin-top: 8px;
+    letter-spacing: 0.04em;
+    text-shadow: 0 1px 4px rgba(197, 160, 101, 0.2);
+    animation: fadeInUp 1.2s var(--ease-door) 0.2s both;
+  }
+
+  .avatar-wrap {
+    margin: 36px 0 32px;
+    position: relative;
+    animation: fadeInUp 1.2s var(--ease-door) 0.4s both;
+  }
+
+  .avatar {
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    /* 极细金色描边 + 柔和阴影，去掉彩色光晕 */
+    box-shadow:
+      0 0 0 2px rgba(255, 255, 255, 0.9),
+      0 0 0 3px rgba(197, 160, 101, 0.55),
+      0 8px 24px rgba(45, 36, 24, 0.18);
+    transition: transform 0.5s var(--ease-door), box-shadow 0.5s var(--ease-door);
+  }
+  .avatar-wrap:hover .avatar {
+    transform: scale(1.05);
+    box-shadow:
+      0 0 0 2px rgba(255, 255, 255, 1),
+      0 0 0 3px rgba(197, 160, 101, 0.75),
+      0 12px 30px rgba(45, 36, 24, 0.22);
+  }
+
+  /* 头像旋转环：改为极细金色虚线 */
+  .avatar-ring {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 140px; height: 140px;
+    transform: translate(-50%, -50%);
+    border: 1px dashed rgba(197, 160, 101, 0.5);
+    border-radius: 50%;
+    animation: spinSlow 18s linear infinite;
+    pointer-events: none;
+  }
+  @keyframes spinSlow {
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+
+  .motto {
+    font-family: 'Playfair Display', 'Noto Serif SC', serif;
+    font-style: italic;
+    font-size: clamp(20px, 2.6vw, 30px);
+    font-weight: 500;
+    color: #C5A065;
+    letter-spacing: 0.05em;
+    text-shadow: 0 1px 3px rgba(197, 160, 101, 0.15);
+    animation: fadeInUp 1.2s var(--ease-door) 0.6s both;
+    position: relative;
+  }
+  @keyframes shimmer {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+  }
+
+  /* 星尘画布：金色柔和粒子（米色背景上若隐若现） */
+  #starCanvas {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.6;
+  }
+
+  /* 滚动提示：改为深金色 */
+  .scroll-hint {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #B8941F;
+    letter-spacing: 0.3em;
+    opacity: 0.7;
+    animation: bounceDown 2s ease-in-out infinite;
+  }
+  .scroll-hint::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 30px;
+    background: linear-gradient(to bottom, #B8941F, transparent);
+    margin: 8px auto 0;
+  }
+  @keyframes bounceDown {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ============ Section 2: Contact & Identity ============ */
+  .identity-section {
+    min-height: 100vh;
+    padding: 100px 20px;
+    background: var(--bg-cream);
+    background-image: var(--paper-noise);
+    background-size: var(--paper-noise-size);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  /* 右上角暖色光晕：模拟阳光洒在桌面 */
+  .identity-bg-glow {
+    position: absolute;
+    top: -200px;
+    right: -200px;
+    width: 720px;
+    height: 720px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245, 166, 35, 0.28) 0%, rgba(245, 166, 35, 0.10) 35%, transparent 70%);
+    filter: blur(40px);
+    pointer-events: none;
+    z-index: 0;
+    animation: glowFloat 14s ease-in-out infinite;
+  }
+  @keyframes glowFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.85; }
+    50% { transform: translate(-30px, 40px) scale(1.08); opacity: 1; }
+  }
+  /* 极淡噪点纹理 */
+  .identity-bg-noise {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+    background-image:
+      radial-gradient(circle at 12% 22%, rgba(120, 100, 60, 0.05) 0, transparent 1.2px),
+      radial-gradient(circle at 38% 62%, rgba(120, 100, 60, 0.04) 0, transparent 1.2px),
+      radial-gradient(circle at 71% 27%, rgba(120, 100, 60, 0.05) 0, transparent 1.2px),
+      radial-gradient(circle at 88% 73%, rgba(120, 100, 60, 0.04) 0, transparent 1.2px),
+      radial-gradient(circle at 55% 91%, rgba(120, 100, 60, 0.04) 0, transparent 1.2px),
+      radial-gradient(circle at 22% 44%, rgba(120, 100, 60, 0.03) 0, transparent 1.2px);
+    background-size: 28px 28px, 32px 32px, 26px 26px, 30px 30px, 34px 34px, 24px 24px;
+  }
+
+  .identity-card {
+    width: 100%;
+    max-width: 1100px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+    position: relative;
+    z-index: 1;
+    transform-style: preserve-3d;
+  }
+
+  /* 左右两栏：独立卡片，柔和弥散阴影 + 圆角 */
+  .col-left, .col-right {
+    background: rgba(255, 255, 255, 0.62);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 26px;
+    padding: 50px 44px;
+    box-shadow:
+      0 10px 30px -10px rgba(60, 50, 30, 0.12),
+      0 4px 12px -4px rgba(60, 50, 30, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    opacity: 0;
+    transition: opacity 1s var(--ease-door), transform 1s var(--ease-door), box-shadow 0.5s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .col-left {
+    transform: translateX(-80px);
+  }
+  .col-right {
+    transform: translateX(80px);
+    transition-delay: 0.15s;
+  }
+  .identity-section.visible .col-left,
+  .identity-section.visible .col-right {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .col-left::before,
+  .col-right::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, rgba(245, 166, 35, 0.55), transparent);
+    opacity: 0.7;
+  }
+  .col-left:hover,
+  .col-right:hover {
+    box-shadow:
+      0 18px 40px -10px rgba(60, 50, 30, 0.18),
+      0 6px 16px -4px rgba(60, 50, 30, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  .col-title {
+    font-family: 'Montserrat', 'Lato', var(--font-sans);
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--c-mute);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .col-title::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(184, 149, 65, 0.5));
+  }
+
+  .name-group {
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px dashed rgba(184, 149, 65, 0.3);
+  }
+  .name-group .nc {
+    font-family: 'Noto Serif SC', 'Source Han Serif SC', 'STSong', 'SimSun', serif;
+    font-weight: 900;
+    font-size: 44px;
+    color: #2D2418;
+    letter-spacing: 0.12em;
+    line-height: 1.1;
+    text-shadow: 0 2px 6px rgba(45, 36, 24, 0.08);
+  }
+  .name-group .ne {
+    font-family: 'Dancing Script', 'Playfair Display', cursive;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 26px;
+    color: #D4A574;
+    margin-top: 6px;
+    margin-left: 4px;
+    letter-spacing: 0.02em;
+    text-shadow: 0 1px 3px rgba(212, 165, 116, 0.18);
+  }
+
+  .contact-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .contact-list li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 22px;
+    background: rgba(255, 252, 240, 0.55);
+    border: 1px solid rgba(184, 149, 65, 0.12);
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(60, 50, 30, 0.04);
+    transition: all 0.4s var(--ease-door);
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+    color: var(--c-text);
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-list li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0;
+    width: 3px; height: 100%;
+    background: linear-gradient(180deg, #F5A623, #D4A574);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.4s var(--ease-door);
+    opacity: 0.85;
+  }
+  .contact-list li:hover {
+    background: rgba(255, 252, 240, 0.85);
+    box-shadow: 0 10px 24px rgba(60, 50, 30, 0.08);
+    transform: translateY(-2px);
+    border-color: rgba(245, 166, 35, 0.3);
+  }
+  .contact-list li:hover::before { transform: scaleY(1); }
+  .contact-list .icon {
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-list .icon-svg svg {
+    width: 22px;
+    height: 22px;
+    display: block;
+    transition: stroke 0.4s ease, transform 0.4s var(--ease-door);
+  }
+  .contact-list li:hover .icon-svg svg {
+    stroke: #D4A574;
+    transform: scale(1.08);
+  }
+  .contact-list .label {
+    color: #8a7752;
+    font-weight: 600;
+    min-width: 64px;
+    font-size: 11.5px;
+    letter-spacing: 1.2px;
+  }
+  .contact-list .value {
+    color: var(--c-text);
+    flex: 1;
+    font-size: 13.5px;
+  }
+
+  /* Profile 右栏 */
+  .school-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+    padding: 16px 22px;
+    background: rgba(255, 252, 240, 0.55);
+    border: 1px solid rgba(184, 149, 65, 0.12);
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(60, 50, 30, 0.04);
+    transition: all 0.4s var(--ease-door);
+  }
+  .school-row:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(60, 50, 30, 0.08);
+    border-color: rgba(245, 166, 35, 0.3);
+  }
+  .school-icon {
+    width: 28px; height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transform-style: preserve-3d;
+    animation: iconSpin 8s linear infinite;
+  }
+  @keyframes iconSpin {
+    0% { transform: rotateY(0deg); }
+    100% { transform: rotateY(360deg); }
+  }
+  .school-icon svg { width: 100%; height: 100%; }
+  .school-label {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: #8a7752;
+    letter-spacing: 1.5px;
+  }
+  .school-value {
+    font-family: 'Noto Serif SC', var(--font-sans), serif;
+    font-size: 16px;
+    color: #2D2418;
+    font-weight: 600;
+    margin-left: auto;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .tag {
+    padding: 9px 18px;
+    border-radius: 30px;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.5s var(--ease-door);
+    border: 1px solid transparent;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    background: rgba(238, 232, 220, 0.55);
+    color: #6b6557;
+    border-color: rgba(180, 165, 140, 0.28);
+    letter-spacing: 0.5px;
+  }
+  .tag-blue {
+    background: rgba(143, 164, 184, 0.22);
+    color: #5B6D7E;
+    border-color: rgba(143, 164, 184, 0.38);
+  }
+  .tag-yellow {
+    background: rgba(200, 180, 150, 0.26);
+    color: #8A7554;
+    border-color: rgba(200, 180, 150, 0.42);
+  }
+  .tag-green {
+    background: rgba(165, 180, 155, 0.26);
+    color: #5E7057;
+    border-color: rgba(165, 180, 155, 0.42);
+  }
+  .tag-rose {
+    background: rgba(188, 165, 185, 0.22);
+    color: #7A6779;
+    border-color: rgba(188, 165, 185, 0.38);
+  }
+  /* 悬停统一变为淡暖橙色 */
+  .tag:hover {
+    transform: translateY(-3px);
+    background: rgba(245, 166, 35, 0.22);
+    color: #6b3f00;
+    border-color: rgba(245, 166, 35, 0.55);
+    box-shadow: 0 8px 22px rgba(245, 166, 35, 0.22);
+  }
+
+  /* 座右铭：双引号装饰 + 斜体衬线 */
+  .motto-wrap {
+    position: relative;
+    padding: 18px 24px 18px 44px;
+    margin-top: 8px;
+    background: linear-gradient(135deg, rgba(255, 248, 225, 0.5), rgba(255, 240, 200, 0.28));
+    border-radius: 14px;
+    border-left: 3px solid rgba(245, 166, 35, 0.45);
+  }
+  .motto-quote-mark {
+    position: absolute;
+    top: 0px;
+    left: 12px;
+    font-family: 'Playfair Display', 'Noto Serif SC', Georgia, serif;
+    font-size: 56px;
+    font-weight: 700;
+    color: rgba(245, 166, 35, 0.28);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+  .quote {
+    font-family: 'Noto Serif SC', 'Source Han Serif SC', 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: #4a3f28;
+    min-height: 28px;
+    line-height: 2;
+    letter-spacing: 0.5px;
+    position: relative;
+    z-index: 1;
+  }
+  .quote .cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    background: #D4A574;
+    vertical-align: middle;
+    animation: blink 0.8s steps(2) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .quote-secondary {
+    font-family: 'Noto Serif SC', 'SimSun', 'STSong', '宋体', 'Songti SC', serif;
+    font-size: 11px;
+    color: #c4ad7e;
+    letter-spacing: 2px;
+    text-align: center;
+    padding-top: 18px;
+    margin-top: 4px;
+    border-top: 1px dashed rgba(184, 149, 65, 0.18);
+    opacity: 0;
+    transition: opacity 1.2s var(--ease-door) 1s;
+    font-weight: 400;
+  }
+  .identity-section.visible .quote-secondary { opacity: 0.85; }
+
+  /* ============ Section 3: Core Interaction ============ */
+  .core-section {
+    min-height: 100vh;
+    padding: 100px 30px;
+    background: var(--bg-cream);
+    background-image: var(--paper-noise);
+    background-size: var(--paper-noise-size);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* 背景氛围光斑：已废弃，保留元素以兼容旧 HTML 但隐藏 */
+  .core-bg-blob {
+    display: none;
+  }
+  .core-bg-blob.yellow, .core-bg-blob.green { display: none; }
+  @keyframes coreFloatY {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(70px, 50px) scale(1.12); }
+  }
+  @keyframes coreFloatG {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-60px, -40px) scale(1.1); }
+  }
+
+  .core-title {
+    font-family: 'Noto Serif SC', 'Source Han Serif SC', 'STSong', 'SimSun', 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(28px, 4vw, 44px);
+    color: #1A1A1A;
+    margin-bottom: 12px;
+    letter-spacing: 0.12em;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+  .core-subtitle {
+    font-family: 'Montserrat', 'Lato', var(--font-sans);
+    font-size: 12px;
+    color: var(--c-mute);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 50px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .cards-container {
+    display: flex;
+    width: 100%;
+    max-width: 1300px;
+    height: 560px;
+    gap: 20px;
+    perspective: 1200px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .door-card {
+    flex: 1;
+    /* 纯白卡片 + 鼠标跟随极淡金色光斑（聚光灯效果） */
+    background:
+      radial-gradient(circle 240px at var(--mx, 50%) var(--my, 50%),
+        rgba(197, 160, 101, 0.10) 0%,
+        rgba(197, 160, 101, 0) 70%),
+      #FFFFFF;
+    border-radius: 20px;
+    border: 1px solid rgba(220, 210, 190, 0.45);
+    /* 柔和弥散阴影：卡片浮在纸面上 */
+    box-shadow:
+      0 10px 40px rgba(45, 36, 24, 0.05),
+      0 4px 12px rgba(45, 36, 24, 0.03),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    overflow: hidden;
+    position: relative;
+    /* 仅过渡布局/光影属性，background 不参与过渡以保证鼠标光斑即时跟随 */
+    transition: flex 0.6s cubic-bezier(0.25, 1, 0.5, 1),
+                box-shadow 0.6s cubic-bezier(0.25, 1, 0.5, 1),
+                border-color 0.6s cubic-bezier(0.25, 1, 0.5, 1),
+                transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    --mx: 50%;
+    --my: 50%;
+  }
+
+  .door-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(197, 160, 101, 0) 0%, rgba(197, 160, 101, 0.7) 50%, rgba(197, 160, 101, 0) 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.6s var(--ease-door);
+    pointer-events: none;
+  }
+
+  .door-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 60%; height: 100%;
+    background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.5) 50%, transparent 100%);
+    transition: left 0.8s var(--ease-door);
+    pointer-events: none;
+  }
+
+  .door-card:hover {
+    flex: 1.6;
+    border-color: rgba(197, 160, 101, 0.55);
+    box-shadow:
+      0 18px 50px rgba(45, 36, 24, 0.10),
+      0 8px 18px rgba(45, 36, 24, 0.06),
+      0 0 50px rgba(197, 160, 101, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 1);
+    transform: translateY(-8px);
+  }
+  .door-card:hover::before { opacity: 1; }
+  .door-card:hover::after { left: 120%; }
+
+  .cards-container:hover .door-card:not(:hover) {
+    flex: 0.75;
+    opacity: 0.7;
+    filter: saturate(0.7);
+  }
+
+  .card-header {
+    padding: 28px 28px 18px;
+    border-bottom: 1px solid rgba(184, 149, 65, 0.18);
+    position: relative;
+  }
+  .card-num {
+    font-family: 'Montserrat', 'Lato', var(--font-sans);
+    font-size: 11px;
+    color: var(--c-mute);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .card-title-cn {
+    font-family: 'Noto Serif SC', 'Source Han Serif SC', 'STSong', 'SimSun', 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #1A1A1A;
+    letter-spacing: 0.06em;
+  }
+  .card-title-en {
+    font-family: 'Playfair Display', 'Dancing Script', cursive;
+    font-style: italic;
+    font-size: 13px;
+    color: #C5A065;
+    margin-top: 4px;
+    letter-spacing: 0.1em;
+  }
+
+  .card-body {
+    flex: 1;
+    padding: 20px 28px 28px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* 卡片下半部分预览图（默认显示，hover 时淡出让位给 gallery） */
+  .card-preview {
+    position: absolute;
+    inset: 20px 28px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    transition: opacity 0.45s var(--ease-door), transform 0.5s var(--ease-door);
+  }
+  .card-preview-thumb {
+    width: 82%;
+    max-width: 230px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 3px solid rgba(255, 255, 255, 0.6);
+    box-shadow:
+      0 14px 32px rgba(77, 121, 167, 0.28),
+      0 0 0 1px rgba(89, 161, 79, 0.25);
+  }
+  .door-card:hover .card-preview {
+    opacity: 0;
+    transform: scale(0.92);
+    pointer-events: none;
+  }
+
+  /* 证书封面预览（第二张卡片）：梵高《盛开的杏花》默认背景图 */
+  .cert-cover {
+    position: relative;
+    width: 66%;
+    max-width: 180px;
+    aspect-ratio: 3 / 4;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow:
+      0 8px 30px rgba(0, 0, 0, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    transition: all 0.5s var(--ease-door);
+  }
+  .cert-cover-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+  /* hover 时背景图轻微放大 */
+  .door-card:hover .cert-cover-img {
+    transform: scale(1.05);
+  }
+  /* 磨砂玻璃遮罩：默认透明，hover 时浮现 */
+  .cert-cover-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.3);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    transition: opacity 0.45s var(--ease-door);
+    pointer-events: none;
+  }
+  .door-card:hover .cert-cover-overlay {
+    opacity: 1;
+  }
+
+  /* Card 2 特殊处理：hover 时封面不淡出，保持磨砂遮罩作为背景，
+     gallery 浮于其上显示证书缩略图（z-index 高于 card-preview） */
+  .door-card[data-card="2"]:hover .card-preview {
+    opacity: 1;
+    transform: none;
+  }
+  .door-card[data-card="2"] .gallery {
+    position: relative;
+    z-index: 3;
+    background: transparent;
+  }
+
+  /* 第三张卡片：更多作品 - 双图错位堆叠，hover 展开为横向排列 */
+  .more-works-stack {
+    position: relative;
+    width: 72%;
+    max-width: 210px;
+    aspect-ratio: 4 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mw-stack-img {
+    position: absolute;
+    width: 78%;
+    max-width: 165px;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    /* 默认错位堆叠，hover 时展开；统一过渡保证流畅 */
+    transition: all 0.4s ease;
+    /* 磨砂玻璃质感：默认弱，hover 时增强 */
+    -webkit-backdrop-filter: blur(0px);
+    backdrop-filter: blur(0px);
+  }
+  /* 默认：第一张 0° 居中偏左，第二张 +2° 轻微错位偏右 */
+  .mw-stack-img:nth-child(1) {
+    transform: rotate(0deg) translate(-18px, 4px);
+    z-index: 2;
+  }
+  .mw-stack-img:nth-child(2) {
+    transform: rotate(2deg) translate(18px, -4px);
+    z-index: 1;
+    opacity: 0.95;
+  }
+  /* Card 3 特殊：hover 时 card-preview 不淡出，图片展开为横向排列 + 磨砂玻璃质感 */
+  .door-card[data-card="3"]:hover .card-preview {
+    opacity: 1;
+    transform: none;
+  }
+  .door-card[data-card="3"]:hover .more-works-stack {
+    width: 92%;
+    max-width: 300px;
+    aspect-ratio: auto;
+    gap: 14px;
+  }
+  .door-card[data-card="3"]:hover .mw-stack-img {
+    position: relative;
+    width: 46%;
+    max-width: none;
+    transform: rotate(0deg) translate(0, 0);
+    opacity: 1;
+    /* 磨砂玻璃质感：柔和模糊与半透明叠层 */
+    box-shadow:
+      0 10px 28px rgba(0, 0, 0, 0.1),
+      inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+  .door-card[data-card="3"]:hover .mw-stack-img:nth-child(1) { z-index: 2; }
+  .door-card[data-card="3"]:hover .mw-stack-img:nth-child(2) { z-index: 1; }
+  /* 单图 hover 微浮效果 */
+  .door-card[data-card="3"]:hover .mw-stack-img:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.14);
+  }
+
+  /* 右下角箭头交互暗示 */
+  .card-arrow {
+    position: absolute;
+    right: 22px;
+    bottom: 20px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(245, 166, 35, 0.15);
+    border: 1px solid rgba(245, 166, 35, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--c-yellow);
+    z-index: 5;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition: background 0.5s var(--ease-door), box-shadow 0.5s var(--ease-door);
+  }
+  .card-arrow svg {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.5s var(--ease-door);
+  }
+  .door-card:hover .card-arrow {
+    background: rgba(245, 166, 35, 0.4);
+    box-shadow: 0 6px 18px rgba(245, 166, 35, 0.45);
+  }
+  .door-card:hover .card-arrow svg {
+    transform: translateX(5px);
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    height: 100%;
+    overflow-y: auto;
+    padding-right: 6px;
+    opacity: 0;
+    transition: opacity 0.5s var(--ease-door) 0.3s;
+  }
+  .door-card:hover .gallery { opacity: 1; }
+
+  .gallery::-webkit-scrollbar { width: 4px; }
+  .gallery::-webkit-scrollbar-track { background: rgba(89, 161, 79, 0.1); border-radius: 2px; }
+  .gallery::-webkit-scrollbar-thumb { background: rgba(89, 161, 79, 0.5); border-radius: 2px; }
+
+  .gallery img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    transition: transform 0.5s var(--ease-door), box-shadow 0.5s var(--ease-door);
+    cursor: zoom-in;
+    display: block;
+    min-height: 90px;
+  }
+  .gallery img:hover {
+    transform: scale(1.04);
+    box-shadow: 0 8px 20px rgba(245, 166, 35, 0.3);
+    border-color: rgba(245, 166, 35, 0.6);
+  }
+
+  /* 第三张卡片：敬请期待样式已移除（替换为更多作品双图展示） */
+
+  /* 图片灯箱（明亮磨砂） */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    padding: 40px;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .lightbox.active {
+    display: flex;
+    opacity: 1;
+  }
+  .lightbox img {
+    max-width: 90vw;
+    max-height: 88vh;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(62, 59, 50, 0.18);
+    border: 1px solid rgba(184, 149, 65, 0.22);
+    background: #FFFFFF;
+  }
+  .lightbox-close {
+    position: absolute;
+    top: 30px; right: 40px;
+    color: #555;
+    font-size: 36px;
+    cursor: pointer;
+    font-family: var(--font-mono);
+    opacity: 0.7;
+    transition: opacity 0.3s, transform 0.3s, color 0.3s;
+  }
+  .lightbox-close:hover { opacity: 1; transform: rotate(90deg); color: #B8941F; }
+
+  /* ============ Section 3.5: Vespera 项目展示区（暖米色统一基调） ============ */
+  .vespera-projects {
+    min-height: 100vh;
+    padding: 120px 24px;
+    background: var(--bg-cream);
+    background-image: var(--paper-noise);
+    background-size: var(--paper-noise-size);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* 背景氛围：极淡金色光晕（替代原彩色光斑） */
+  .vespera-projects::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 12% 20%, rgba(197, 160, 101, 0.10) 0%, transparent 45%),
+      radial-gradient(circle at 88% 75%, rgba(197, 160, 101, 0.08) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+    animation: vesperaBgDrift 24s ease-in-out infinite;
+  }
+  @keyframes vesperaBgDrift {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-20px, 15px); }
+  }
+
+  .vespera-projects-header {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 980px;
+    margin-bottom: 64px;
+    padding-left: 18px;
+    border-left: 2px solid #D4AF37;
+  }
+  .vespera-projects-label {
+    font-family: 'Montserrat', 'Lato', var(--font-sans);
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--c-mute);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .vespera-projects-label::before {
+    content: '✦';
+    color: #C5A065;
+    font-size: 12px;
+    animation: vesperaPulse 3s ease-in-out infinite;
+  }
+  @keyframes vesperaPulse {
+    0%, 100% { opacity: 1; transform: rotate(0deg); }
+    50% { opacity: 0.4; transform: rotate(180deg); }
+  }
+  .vespera-projects-title {
+    font-family: 'Noto Serif SC', 'Source Han Serif SC', 'STSong', 'SimSun', 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(30px, 5vw, 52px);
+    color: #1A1A1A;
+    letter-spacing: 0.06em;
+    line-height: 1.15;
+  }
+  .vespera-projects-title .vespera-highlight {
+    color: #C5A065;
+    font-style: italic;
+    font-weight: 400;
+  }
+  .vespera-projects-sub {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 15px;
+    color: rgba(62, 59, 50, 0.55);
+    margin-top: 10px;
+    letter-spacing: 0.05em;
+  }
+
+  .vespera-projects-list {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 980px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  /* 项目卡片：磨砂玻璃 + 柔和弥散阴影 */
+  .vespera-project-card {
+    position: relative;
+    background: rgba(255, 252, 245, 0.55);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(212, 175, 55, 0.22);
+    border-radius: 18px;
+    padding: 34px 40px;
+    cursor: pointer;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+    gap: 8px 32px;
+    align-items: center;
+    /* 新拟态：双向柔和弥散阴影（上亮下暗）营造悬浮感 */
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.9) inset,
+      0 -1px 0 rgba(212, 175, 55, 0.08) inset,
+      0 20px 40px rgba(184, 149, 65, 0.10),
+      0 8px 16px rgba(62, 59, 50, 0.06),
+      0 2px 4px rgba(62, 59, 50, 0.04);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: transform 0.6s var(--ease-door),
+                box-shadow 0.6s var(--ease-door),
+                border-color 0.6s var(--ease-door),
+                background 0.6s var(--ease-door);
+  }
+  /* 左侧暗金渐变光带（hover 展开） */
+  .vespera-project-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0;
+    width: 3px; height: 0;
+    background: linear-gradient(180deg, #D4AF37 0%, #F5A623 60%, #E8A04C 100%);
+    transition: height 0.7s var(--ease-door);
+    border-radius: 0 2px 2px 0;
+  }
+  .vespera-project-card:hover {
+    border-color: rgba(212, 175, 55, 0.45);
+    background: rgba(255, 252, 245, 0.72);
+    transform: translateY(-4px);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.95) inset,
+      0 -1px 0 rgba(212, 175, 55, 0.12) inset,
+      0 30px 60px rgba(184, 149, 65, 0.18),
+      0 12px 24px rgba(62, 59, 50, 0.08),
+      0 4px 8px rgba(62, 59, 50, 0.05),
+      0 0 50px rgba(212, 175, 55, 0.08);
+  }
+  .vespera-project-card:hover::before { height: 100%; }
+
+  /* 序号：暗金描边 → hover 填充 */
+  .vespera-project-number {
+    grid-row: 1 / 3;
+    grid-column: 1;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: clamp(48px, 7vw, 78px);
+    color: transparent;
+    -webkit-text-stroke: 1.2px rgba(212, 175, 55, 0.45);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    transition: -webkit-text-stroke 0.6s var(--ease-door),
+                color 0.6s var(--ease-door);
+  }
+  .vespera-project-card:hover .vespera-project-number {
+    -webkit-text-stroke: 1.2px #D4AF37;
+    color: rgba(212, 175, 55, 0.22);
+  }
+
+  .vespera-project-title {
+    grid-row: 1;
+    grid-column: 2;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: clamp(20px, 2.4vw, 26px);
+    color: #3E3B32;
+    letter-spacing: 0.03em;
+    line-height: 1.25;
+    /* 桌面端为右侧立方体留出空间，避免遮挡 */
+    padding-right: 240px;
+  }
+  .vespera-project-title .vespera-en {
+    font-style: italic;
+    font-weight: 400;
+    color: #D4AF37;
+    margin-left: 10px;
+    font-size: 0.78em;
+  }
+
+  .vespera-project-subtitle {
+    grid-row: 2;
+    grid-column: 2;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    color: rgba(62, 59, 50, 0.65);
+    letter-spacing: 0.03em;
+    line-height: 1.6;
+    /* 桌面端为右侧立方体留出空间，避免遮挡 */
+    padding-right: 240px;
+    transition: color 0.5s var(--ease-door);
+  }
+  .vespera-project-card:hover .vespera-project-subtitle {
+    color: rgba(62, 59, 50, 0.82);
+  }
+
+  /* ============ 3D 立方体画廊（卡片入口小预览） ============ */
+  /* 小预览立方体：默认常驻显示，缓慢自转作为微动效；点击卡片后进入全屏大立方体 */
+  .cube-stage {
+    position: absolute;
+    right: 40px;
+    top: 50%;
+    width: 200px;
+    height: 200px;
+    transform: translateY(-50%);
+    opacity: 1;
+    pointer-events: none;
+    z-index: 5;
+  }
+  /* 3D 透视场景 */
+  .cube-scene {
+    width: 100%;
+    height: 100%;
+    perspective: 900px;
+    perspective-origin: 50% 50%;
+  }
+  /* 立方体：通过 JS 控制 --rx / --ry 实现旋转 */
+  .cube {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transform: translateZ(-100px) rotateX(var(--rx, -15deg)) rotateY(var(--ry, -25deg));
+    transition: transform 0.15s ease-out;
+  }
+  .cube.dragging {
+    transition: none;
+  }
+  /* 六个面：200px 立方体，各面偏移 100px */
+  .cube-face {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    /* object-fit: cover 等价效果 + 极细半透明白线边框增加科技感 */
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    box-shadow:
+      0 0 0 1px rgba(212, 175, 55, 0.18),
+      inset 0 0 30px rgba(0, 0, 0, 0.08);
+    backface-visibility: visible;
+  }
+  .cube-face-front  { transform: rotateY(  0deg) translateZ(100px); }
+  .cube-face-back   { transform: rotateY(180deg) translateZ(100px); }
+  .cube-face-right  { transform: rotateY( 90deg) translateZ(100px); }
+  .cube-face-left   { transform: rotateY(-90deg) translateZ(100px); }
+  .cube-face-top    { transform: rotateX( 90deg) translateZ(100px); }
+  .cube-face-bottom { transform: rotateX(-90deg) translateZ(100px); }
+
+  /* 操作提示：hover 时淡入 */
+  .cube-hint {
+    position: absolute;
+    bottom: -28px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: rgba(212, 175, 55, 0.7);
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.5s var(--ease-door) 0.4s;
+    pointer-events: none;
+  }
+  .vespera-project-card:hover .cube-hint { opacity: 1; }
+
+  /* 右上角装饰：暗金小标记 */
+  .vespera-project-corner {
+    position: absolute;
+    top: 18px; right: 22px;
+    width: 28px; height: 28px;
+    pointer-events: none;
+    z-index: 4;
+    opacity: 0.35;
+    transition: opacity 0.5s var(--ease-door);
+  }
+  .vespera-project-card:hover .vespera-project-corner { opacity: 0.9; }
+  .vespera-project-corner::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 18px; height: 1px;
+    background: #D4AF37;
+    box-shadow: 0 0 6px rgba(212, 175, 55, 0.5);
+  }
+  .vespera-project-corner::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 1px; height: 18px;
+    background: #D4AF37;
+    box-shadow: 0 0 6px rgba(212, 175, 55, 0.5);
+  }
+
+  /* 响应式：移动端立方体显示在文字下方，默认可见 */
+  @media (max-width: 768px) {
+    .vespera-projects { padding: 80px 18px; }
+    .vespera-projects-header { margin-bottom: 44px; padding-left: 14px; }
+    .vespera-project-card {
+      grid-template-columns: auto 1fr;
+      grid-template-rows: auto auto auto;
+      padding: 26px 22px;
+      gap: 10px 18px;
+    }
+    .vespera-project-number {
+      grid-row: 1 / 3;
+      font-size: 46px;
+    }
+    .vespera-project-title {
+      grid-row: 1;
+      grid-column: 2;
+      font-size: 19px;
+      padding-right: 0;
+    }
+    .vespera-project-title .vespera-en {
+      display: block;
+      margin-left: 0;
+      margin-top: 2px;
+      font-size: 13px;
+    }
+    .vespera-project-subtitle {
+      grid-row: 2;
+      grid-column: 2;
+      font-size: 13px;
+      padding-right: 0;
+    }
+    /* 立方体改为内嵌静态显示在文字下方，默认可见 */
+    .cube-stage {
+      position: static;
+      width: 180px;
+      height: 180px;
+      margin: 14px auto 6px;
+      transform: none;
+      opacity: 1;
+      pointer-events: auto;
+      grid-row: 3;
+      grid-column: 1 / 3;
+    }
+    .cube-face {
+      width: 180px;
+      height: 180px;
+    }
+    .cube-face-front  { transform: rotateY(  0deg) translateZ(90px); }
+    .cube-face-back   { transform: rotateY(180deg) translateZ(90px); }
+    .cube-face-right  { transform: rotateY( 90deg) translateZ(90px); }
+    .cube-face-left   { transform: rotateY(-90deg) translateZ(90px); }
+    .cube-face-top    { transform: rotateX( 90deg) translateZ(90px); }
+    .cube-face-bottom { transform: rotateX(-90deg) translateZ(90px); }
+    .cube {
+      transform: translateZ(-90px) rotateX(var(--rx, -15deg)) rotateY(var(--ry, -25deg));
+    }
+    .cube-hint { bottom: -22px; }
+    .vespera-project-corner { display: none; }
+  }
+
+  /* ============ 全屏沉浸式 3D 展示层（Overlay） ============ */
+  .cube-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* 默认隐藏 */
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.5s var(--ease-door),
+                visibility 0.5s var(--ease-door);
+  }
+  .cube-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  /* 背景层：主题色切换，带渐变过程 */
+  .cube-overlay-bg {
+    position: absolute;
+    inset: 0;
+    background: #FFC0CB; /* 默认梦幻粉 */
+    transition: background 0.7s var(--ease-door);
+    z-index: 0;
+  }
+  /* 主题色：01 星空 - 梦幻粉 */
+  .cube-overlay.theme-starry .cube-overlay-bg {
+    background: radial-gradient(circle at 30% 30%, #FFE0E9 0%, #FFC0CB 55%, #F5A8C0 100%);
+  }
+  /* 主题色：02 坦克大战 - 科技蓝 */
+  .cube-overlay.theme-battle .cube-overlay-bg {
+    background: radial-gradient(circle at 30% 30%, #B8E0F5 0%, #87CEEB 55%, #5BA8D4 100%);
+  }
+  /* 主题色：03 粒子交互 - 活力黄 */
+  .cube-overlay.theme-particle .cube-overlay-bg {
+    background: radial-gradient(circle at 30% 30%, #FFF3B0 0%, #FFD700 55%, #E8B800 100%);
+  }
+
+  /* 主题色对应的文字颜色适配 */
+  .cube-overlay.theme-starry .cube-overlay-title,
+  .cube-overlay.theme-starry .cube-overlay-num,
+  .cube-overlay.theme-starry .cube-overlay-hint,
+  .cube-overlay.theme-starry .cube-overlay-close { color: #4A2C3A; }
+  .cube-overlay.theme-battle .cube-overlay-title,
+  .cube-overlay.theme-battle .cube-overlay-num,
+  .cube-overlay.theme-battle .cube-overlay-hint,
+  .cube-overlay.theme-battle .cube-overlay-close { color: #1A3A4A; }
+  .cube-overlay.theme-particle .cube-overlay-title,
+  .cube-overlay.theme-particle .cube-overlay-num,
+  .cube-overlay.theme-particle .cube-overlay-hint,
+  .cube-overlay.theme-particle .cube-overlay-close { color: #4A3A00; }
+
+  /* 关闭按钮 */
+  .cube-overlay-close {
+    position: absolute;
+    top: 32px;
+    right: 40px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    cursor: pointer;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s var(--ease-door);
+  }
+  .cube-overlay-close svg {
+    width: 22px;
+    height: 22px;
+  }
+  .cube-overlay-close:hover {
+    background: rgba(255, 255, 255, 0.7);
+    transform: rotate(90deg) scale(1.05);
+  }
+
+  /* 标题区 */
+  .cube-overlay-header {
+    position: absolute;
+    top: 40px;
+    left: 48px;
+    z-index: 3;
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+  }
+  .cube-overlay-num {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 42px;
+    line-height: 1;
+    opacity: 0.5;
+  }
+  .cube-overlay-title {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: clamp(24px, 3vw, 34px);
+    letter-spacing: 0.04em;
+  }
+
+  /* 大立方体舞台 */
+  .cube-overlay-stage {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+  }
+  .cube-overlay-stage:active { cursor: grabbing; }
+  .cube-overlay-scene {
+    width: 360px;
+    height: 360px;
+    perspective: 1200px;
+    perspective-origin: 50% 50%;
+  }
+  .cube-overlay-cube {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    /* 通过 JS 控制 --rx / --ry / --zoom */
+    transform: translateZ(-180px) scale(var(--zoom, 1)) rotateX(var(--rx, -18deg)) rotateY(var(--ry, -28deg));
+    transition: transform 0.12s ease-out;
+    will-change: transform;
+  }
+  .cube-overlay-cube.dragging { transition: none; }
+  /* 大立方体六面：360px，各面偏移 180px */
+  .cube-overlay-cube .cube-face {
+    width: 360px;
+    height: 360px;
+    background-size: cover;
+    background-position: center;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.1),
+      inset 0 0 40px rgba(0, 0, 0, 0.1);
+    backface-visibility: visible;
+  }
+  .cube-overlay-cube .cube-face-front  { transform: rotateY(  0deg) translateZ(180px); }
+  .cube-overlay-cube .cube-face-back   { transform: rotateY(180deg) translateZ(180px); }
+  .cube-overlay-cube .cube-face-right  { transform: rotateY( 90deg) translateZ(180px); }
+  .cube-overlay-cube .cube-face-left   { transform: rotateY(-90deg) translateZ(180px); }
+  .cube-overlay-cube .cube-face-top    { transform: rotateX( 90deg) translateZ(180px); }
+  .cube-overlay-cube .cube-face-bottom { transform: rotateX(-90deg) translateZ(180px); }
+
+  /* 操作提示 */
+  .cube-overlay-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  /* 移动端适配：缩小立方体 */
+  @media (max-width: 768px) {
+    .cube-overlay-header { top: 24px; left: 22px; }
+    .cube-overlay-num { font-size: 30px; }
+    .cube-overlay-close { top: 20px; right: 20px; width: 42px; height: 42px; }
+    .cube-overlay-scene { width: 240px; height: 240px; }
+    .cube-overlay-cube .cube-face { width: 240px; height: 240px; }
+    .cube-overlay-cube .cube-face-front  { transform: rotateY(  0deg) translateZ(120px); }
+    .cube-overlay-cube .cube-face-back   { transform: rotateY(180deg) translateZ(120px); }
+    .cube-overlay-cube .cube-face-right  { transform: rotateY( 90deg) translateZ(120px); }
+    .cube-overlay-cube .cube-face-left   { transform: rotateY(-90deg) translateZ(120px); }
+    .cube-overlay-cube .cube-face-top    { transform: rotateX( 90deg) translateZ(120px); }
+    .cube-overlay-cube .cube-face-bottom { transform: rotateX(-90deg) translateZ(120px); }
+    .cube-overlay-cube {
+      transform: translateZ(-120px) scale(var(--zoom, 1)) rotateX(var(--rx, -18deg)) rotateY(var(--ry, -28deg));
+    }
+    .cube-overlay-hint { bottom: 24px; font-size: 10px; }
+  }
+
+  /* ============ Section 3.6: More Works · 3D 旋转木马（暖米色统一基调） ============ */
+  .mw-section {
+    min-height: 100vh;
+    padding: 110px 24px 100px;
+    /* 暖米色统一基调，与全站一致 */
+    background: var(--bg-cream);
+    background-image: var(--paper-noise);
+    background-size: var(--paper-noise-size);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 极淡网格背景：浅灰线，鼠标视差，营造空间感（不抢眼） */
+  .mw-grid {
+    position: absolute;
+    inset: -10%;
+    background-image:
+      linear-gradient(rgba(62, 59, 50, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(62, 59, 50, 0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 30%, transparent 75%);
+    mask-image: radial-gradient(ellipse at 50% 50%, #000 30%, transparent 75%);
+    pointer-events: none;
+    z-index: 0;
+    will-change: transform;
+    transition: transform 0.6s ease-out;
+  }
+
+  /* 标题区：左侧文字（深灰高对比） */
+  .mw-header {
+    position: relative;
+    z-index: 2;
+    max-width: 1280px;
+    width: 100%;
+    margin: 0 auto 40px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .mw-header-left {
+    padding-left: 16px;
+    border-left: 2px solid #B8941F;
+  }
+  .mw-label {
+    font-family: 'Montserrat', 'Lato', var(--font-sans);
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--c-mute);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .mw-title-cn {
+    font-family: 'Noto Serif SC', 'Source Han Serif SC', 'STSong', 'SimSun', 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(28px, 4.5vw, 46px);
+    color: #1A1A1A;
+    letter-spacing: 0.06em;
+    line-height: 1.15;
+  }
+  .mw-title-cn .mw-accent {
+    color: #C5A065;
+    font-style: italic;
+    font-weight: 400;
+  }
+  .mw-header-hint {
+    font-family: 'Montserrat', 'Lato', var(--font-mono);
+    font-size: 11px;
+    color: var(--c-mute);
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 6px;
+  }
+  .mw-header-hint .mw-arrow {
+    display: inline-block;
+    font-size: 16px;
+    color: #B8941F;
+    animation: mwArrowSpin 6s linear infinite;
+  }
+  @keyframes mwArrowSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* 3D 旋转木马舞台：限制宽度，缩小滚轮热区至转盘主体范围 */
+  .mw-stage {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    width: 100%;
+    /* 严格限制物理占位：仅覆盖转盘主体（卡片+侧面透视范围），
+       鼠标移出此区域后滚轮立即恢复页面滚动，不再延伸到两侧空白 */
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1200px;
+    perspective-origin: 50% 45%;
+    cursor: grab;
+    min-height: 520px;
+  }
+  .mw-stage:active { cursor: grabbing; }
+  .mw-scene {
+    position: relative;
+    width: 220px;
+    height: 360px;
+    transform-style: preserve-3d;
+  }
+  /* 环形阵列容器：JS 控制 --rotation */
+  .mw-carousel {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transform: rotateY(var(--rotation, 0deg));
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+  .mw-carousel.dragging { transition: none; }
+
+  /* 单张 3D 卡片：JS 设置 --angle 与 --radius */
+  .mw-card3d {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transform: rotateY(var(--angle, 0deg)) translateZ(var(--radius, 320px));
+    cursor: pointer;
+  }
+  .mw-card3d-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.6s var(--ease-door);
+  }
+  /* 聚焦卡片：轻微放大 */
+  .mw-card3d.is-focus .mw-card3d-inner {
+    transform: scale(1.1);
+  }
+  /* 非聚焦卡片：轻微变淡 */
+  .mw-card3d:not(.is-focus) .mw-card3d-front {
+    filter: brightness(0.92);
+    transition: filter 0.4s ease;
+  }
+  .mw-card3d.is-focus .mw-card3d-front {
+    filter: brightness(1);
+    transition: filter 0.4s ease;
+  }
+
+  /* 卡片正反面公共样式 */
+  .mw-card3d-face {
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+  /* 正面：白色半透明磨砂玻璃 + 柔和阴影（无霓虹边框） */
+  .mw-card3d-front {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(184, 149, 65, 0.18);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.9) inset,
+      0 12px 30px rgba(62, 59, 50, 0.1),
+      0 4px 12px rgba(62, 59, 50, 0.05);
+    transition: box-shadow 0.4s ease;
+  }
+  /* 聚焦卡片：阴影稍微加深 */
+  .mw-card3d.is-focus .mw-card3d-front {
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.95) inset,
+      0 20px 44px rgba(184, 149, 65, 0.16),
+      0 8px 18px rgba(62, 59, 50, 0.08);
+  }
+
+  /* PPT 封面图：contain 完整显示，不裁切关键文字 */
+  .mw-card3d-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    background: #FAFAF7;
+  }
+  /* 序号（左上角深灰描边） */
+  .mw-card3d-num {
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    z-index: 2;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: #B8941F;
+    letter-spacing: 0.2em;
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    padding: 4px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(184, 149, 65, 0.25);
+  }
+  /* 底部渐变遮罩 + 标题（深灰文字） */
+  .mw-card3d-overlay {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    padding: 16px 14px 12px;
+    background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.7) 50%, rgba(255, 255, 255, 0.92) 100%);
+    z-index: 2;
+  }
+  .mw-card3d-title {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 14px;
+    color: #333333;
+    letter-spacing: 0.04em;
+    line-height: 1.3;
+  }
+  .mw-card3d-sub {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: rgba(184, 149, 65, 0.95);
+    letter-spacing: 0.18em;
+    margin-top: 3px;
+    text-transform: uppercase;
+  }
+  /* 背面：项目标签（浅色） */
+  .mw-card3d-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(135deg, #FFFFFF 0%, #F7F4EE 100%);
+    border: 1px solid rgba(184, 149, 65, 0.2);
+    box-shadow:
+      0 12px 30px rgba(62, 59, 50, 0.1),
+      0 4px 12px rgba(62, 59, 50, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .mw-card3d-tag {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 22px;
+    color: #B8941F;
+    letter-spacing: 0.1em;
+  }
+  .mw-card3d-tag-en {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: rgba(62, 59, 50, 0.5);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+
+  /* 倒影层：极淡倒影 */
+  .mw-reflection {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 220px;
+    height: 200px;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.25) 0%, transparent 70%);
+    mask-image: linear-gradient(180deg, rgba(0,0,0,0.25) 0%, transparent 70%);
+    overflow: hidden;
+  }
+  .mw-reflection-inner {
+    width: 100%;
+    height: 100%;
+    transform: scaleY(-1);
+    opacity: 0.2;
+    filter: blur(2px);
+  }
+  .mw-reflection-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #FAFAF7;
+  }
+
+  /* 当前聚焦卡片信息显示（深灰文字） */
+  .mw-focus-info {
+    position: relative;
+    z-index: 2;
+    max-width: 1280px;
+    width: 100%;
+    margin: 36px auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.5s var(--ease-door), transform 0.5s var(--ease-door);
+  }
+  .mw-focus-info.visible { opacity: 1; transform: translateY(0); }
+  .mw-focus-num {
+    font-family: var(--font-mono);
+    font-size: 42px;
+    font-weight: 700;
+    color: #B8941F;
+    line-height: 1;
+    opacity: 0.5;
+  }
+  .mw-focus-text { text-align: left; }
+  .mw-focus-title {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 22px;
+    color: #333333;
+    letter-spacing: 0.04em;
+  }
+  .mw-focus-sub {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: rgba(62, 59, 50, 0.55);
+    letter-spacing: 0.25em;
+    margin-top: 4px;
+    text-transform: uppercase;
+  }
+
+  /* 响应式：移动端缩小 */
+  @media (max-width: 768px) {
+    .mw-section { padding: 80px 16px; }
+    .mw-header { margin-bottom: 28px; }
+    .mw-stage { min-height: 420px; max-width: 100%; }
+    .mw-scene { width: 160px; height: 260px; }
+    .mw-card3d-num { font-size: 10px; padding: 3px 8px; }
+    .mw-card3d-title { font-size: 12px; }
+    .mw-card3d-tag { font-size: 18px; }
+    .mw-focus-num { font-size: 32px; }
+    .mw-focus-title { font-size: 17px; }
+    .mw-reflection { width: 160px; height: 140px; }
+  }
+
+  /* ============ Section 4: Footer ============ */
+  .footer-section {
+    min-height: 100vh;
+    /* 移除深蓝色，统一为暖米色基调 */
+    background: var(--bg-cream);
+    background-image: var(--paper-noise);
+    background-size: var(--paper-noise-size);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  /* 尾屏正中心：极淡金色径向光晕，模拟聚光灯效果，保留"梦开始的地方"深邃感 */
+  .footer-section::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 1200px;
+    height: 1200px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, rgba(255, 215, 0, 0.05) 30%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    animation: footerGlowBreathe 8s ease-in-out infinite;
+  }
+  @keyframes footerGlowBreathe {
+    0%, 100% { opacity: 0.85; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); }
+  }
+
+  /* 星空粒子 */
+  #footerStars {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .footer-title {
+    font-family: 'Noto Serif SC', 'Source Han Serif SC', 'STSong', 'SimSun', 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: clamp(36px, 6vw, 64px);
+    color: #333333;
+    letter-spacing: 0.15em;
+    margin-bottom: 50px;
+    text-align: center;
+    position: relative;
+    z-index: 3;
+    text-shadow: 0 2px 8px rgba(45, 36, 24, 0.08);
+  }
+
+  .logo-container {
+    position: relative;
+    z-index: 3;
+    padding: 30px;
+    background: rgba(255, 252, 240, 0.6);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(197, 160, 101, 0.35);
+    border-radius: 50%;
+    box-shadow:
+      0 0 60px rgba(197, 160, 101, 0.25),
+      inset 0 0 30px rgba(255, 255, 255, 0.4);
+    animation: breathe 4s ease-in-out infinite;
+    overflow: hidden;
+  }
+
+  /* 光束扫过 */
+  .logo-container::after {
+    content: '';
+    position: absolute;
+    top: -50%; left: -100%;
+    width: 50%; height: 200%;
+    background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.4) 50%, transparent 100%);
+    transform: rotate(25deg);
+    transition: left 0.8s var(--ease-door);
+    pointer-events: none;
+  }
+  .logo-container:hover::after { left: 150%; }
+
+  @keyframes breathe {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 60px rgba(197, 160, 101, 0.25), inset 0 0 30px rgba(255, 255, 255, 0.4); }
+    50% { transform: scale(1.05); box-shadow: 0 0 90px rgba(197, 160, 101, 0.4), inset 0 0 40px rgba(255, 255, 255, 0.5); }
+  }
+
+  .footer-logo {
+    width: 130px;
+    height: 130px;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 0 20px rgba(197, 160, 101, 0.35));
+  }
+
+  .footer-text {
+    font-family: 'Noto Serif SC', 'Source Han Serif SC', 'Playfair Display', serif;
+    font-size: clamp(16px, 2vw, 22px);
+    color: #6b6557;
+    margin-top: 40px;
+    letter-spacing: 0.2em;
+    text-align: center;
+    z-index: 3;
+    position: relative;
+    font-weight: 400;
+  }
+
+  .footer-text-en {
+    font-family: 'Montserrat', 'Lato', var(--font-sans);
+    font-size: 11px;
+    color: var(--c-mute);
+    letter-spacing: 0.4em;
+    margin-top: 16px;
+    z-index: 3;
+    position: relative;
+    text-transform: uppercase;
+  }
+
+  .footer-bottom {
+    margin-top: 80px;
+    font-family: 'Montserrat', 'Lato', var(--font-mono);
+    font-size: 11px;
+    color: var(--c-mute);
+    letter-spacing: 0.2em;
+    text-align: center;
+    z-index: 3;
+    position: relative;
+  }
+
+  /* 视差元素 */
+  .parallax {
+    will-change: transform;
+  }
+
+  /* 响应式 */
+  @media (max-width: 768px) {
+    .identity-section { padding: 80px 16px 60px; }
+    .identity-card {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .col-left, .col-right {
+      padding: 36px 26px;
+      border-radius: 22px;
+    }
+    .name-group .nc { font-size: 34px; }
+    .name-group .ne { font-size: 22px; }
+    .motto-quote-mark { font-size: 44px; }
+    .motto-wrap { padding: 14px 18px 14px 38px; }
+    .quote { font-size: 14px; line-height: 1.85; }
+    .cards-container {
+      flex-direction: column;
+      height: auto;
+      gap: 16px;
+    }
+    .door-card { min-height: 200px; }
+    .cards-container:hover .door-card:not(:hover) { flex: 1; opacity: 1; filter: none; }
+    .door-card:hover { flex: 1; transform: none; }
+    .gallery { opacity: 1; }
+    .coming-soon { opacity: 1; }
+    .card-preview { display: none; }
+    .cursor-glow { display: none; }
+  }
+
+  /* ============ 思想档案室 · Thought Archive ============ */
+  .thought-section {
+    position: relative;
+    min-height: 100vh;
+    padding: 110px 28px 90px;
+    background: var(--bg-cream);
+    background-image: var(--paper-noise);
+    background-size: var(--paper-noise-size);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  /* 软木板细密颗粒纹理 */
+  .thought-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(140, 100, 50, 0.08) 0, transparent 1.5px),
+      radial-gradient(circle at 38% 62%, rgba(140, 100, 50, 0.07) 0, transparent 1.5px),
+      radial-gradient(circle at 71% 27%, rgba(140, 100, 50, 0.06) 0, transparent 1.5px),
+      radial-gradient(circle at 88% 73%, rgba(140, 100, 50, 0.07) 0, transparent 1.5px),
+      radial-gradient(circle at 55% 91%, rgba(140, 100, 50, 0.06) 0, transparent 1.5px),
+      radial-gradient(circle at 22% 44%, rgba(140, 100, 50, 0.05) 0, transparent 1.5px);
+    background-size: 60px 60px, 80px 80px, 70px 70px, 90px 90px, 75px 75px, 65px 65px;
+    opacity: 0.6;
+    pointer-events: none;
+  }
+  /* 软木板装饰角（金属铆钉） */
+  .board-corner {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #d4b437, #8a6f1f 70%);
+    box-shadow:
+      0 2px 4px rgba(0, 0, 0, 0.3),
+      inset -2px -2px 3px rgba(0, 0, 0, 0.4),
+      inset 2px 2px 2px rgba(255, 255, 255, 0.5);
+    z-index: 6;
+  }
+  .corner-tl { top: 30px; left: 30px; }
+  .corner-tr { top: 30px; right: 30px; }
+  .corner-bl { bottom: 30px; left: 30px; }
+  .corner-br { bottom: 30px; right: 30px; }
+
+  /* 标题区 */
+  .thought-header {
+    position: relative;
+    z-index: 5;
+    text-align: center;
+    margin-bottom: 34px;
+  }
+  .thought-eyebrow {
+    font-family: 'Montserrat', 'Lato', var(--font-sans);
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--c-mute);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .thought-title {
+    font-family: 'Noto Serif SC', 'Source Han Serif SC', 'STSong', 'SimSun', 'Playfair Display', serif;
+    font-size: 48px;
+    color: #2D2418;
+    font-weight: 900;
+    letter-spacing: 6px;
+    line-height: 1.15;
+    margin-bottom: 12px;
+    text-shadow: 0 2px 4px rgba(45, 36, 24, 0.18);
+  }
+  .thought-subtitle {
+    font-family: 'Montserrat', 'Lato', var(--font-sans);
+    font-size: 12px;
+    color: var(--c-mute);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* 软木板主舞台 */
+  .thought-board {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1180px;
+    height: 640px;
+    background:
+      linear-gradient(135deg, rgba(228, 200, 145, 0.55) 0%, rgba(210, 175, 110, 0.50) 100%);
+    border-radius: 14px;
+    box-shadow:
+      inset 0 0 80px rgba(120, 85, 40, 0.25),
+      inset 0 2px 4px rgba(255, 255, 255, 0.35),
+      inset 0 -3px 6px rgba(120, 85, 40, 0.2),
+      0 18px 40px rgba(120, 85, 40, 0.18),
+      0 6px 14px rgba(0, 0, 0, 0.08);
+    background-image:
+      radial-gradient(circle at 15% 22%, rgba(120, 80, 30, 0.18) 0, transparent 2px),
+      radial-gradient(circle at 45% 58%, rgba(120, 80, 30, 0.16) 0, transparent 2px),
+      radial-gradient(circle at 78% 33%, rgba(120, 80, 30, 0.18) 0, transparent 2px),
+      radial-gradient(circle at 32% 81%, rgba(120, 80, 30, 0.16) 0, transparent 2px),
+      radial-gradient(circle at 88% 88%, rgba(120, 80, 30, 0.17) 0, transparent 2px),
+      radial-gradient(circle at 62% 12%, rgba(120, 80, 30, 0.15) 0, transparent 2px),
+      linear-gradient(135deg, rgba(228, 200, 145, 0.55) 0%, rgba(210, 175, 110, 0.50) 100%);
+    background-size: 32px 32px, 28px 28px, 36px 36px, 30px 30px, 34px 34px, 26px 26px, 100% 100%;
+    overflow: hidden;
+    touch-action: none;
+  }
+
+  /* 贴纸基础样式 */
+  .thought-sticker {
+    position: absolute;
+    left: 0;
+    top: 0;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-drag: none;
+    z-index: 3;
+    will-change: transform;
+    transition: transform 0.5s var(--ease-door), filter 0.4s ease;
+    filter: drop-shadow(0 8px 14px rgba(80, 55, 25, 0.28));
+  }
+  .thought-sticker:active { cursor: grabbing; }
+  .thought-sticker.dragging {
+    transition: none;
+    z-index: 999 !important;
+    filter: drop-shadow(0 18px 26px rgba(80, 55, 25, 0.45));
+  }
+  .thought-sticker.resetting {
+    transition: transform 0.8s var(--ease-door), filter 0.8s ease;
+  }
+  .thought-sticker.expanded { z-index: 200; }
+
+  .sticker-inner {
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .sticker-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+    -webkit-user-drag: none;
+  }
+  .sticker-label {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    padding: 3px 10px;
+    font-family: 'Courier New', 'Courier', 'JetBrains Mono', 'Typewriter', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #1a1a1a;
+    background: rgba(255, 252, 240, 0.92);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    border: 1px solid rgba(80, 60, 30, 0.35);
+    border-radius: 2px;
+    z-index: 2;
+    white-space: nowrap;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  }
+
+  /* 档案编号（左上角，标签下方） */
+  .sticker-archive-no {
+    position: absolute;
+    top: 36px;
+    left: 8px;
+    padding: 2px 6px;
+    font-family: 'Courier New', 'Courier', 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.8px;
+    color: #3a3a3a;
+    background: rgba(255, 252, 240, 0.82);
+    border: 1px solid rgba(80, 60, 30, 0.25);
+    border-radius: 2px;
+    z-index: 2;
+    white-space: nowrap;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  }
+
+  /* 归档日期（右下角） */
+  .sticker-date {
+    position: absolute;
+    bottom: 6px;
+    right: 6px;
+    padding: 2px 6px;
+    font-family: 'Courier New', 'Courier', 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.6px;
+    color: #f5ecd6;
+    background: rgba(45, 30, 15, 0.62);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    border-radius: 2px;
+    z-index: 2;
+    white-space: nowrap;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  }
+
+  /* 图钉（通用） */
+  .sticker-pin {
+    position: absolute;
+    top: -7px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #ff7a7a, #c0392b 70%);
+    box-shadow:
+      0 3px 5px rgba(0, 0, 0, 0.4),
+      inset -2px -2px 3px rgba(0, 0, 0, 0.4),
+      inset 2px 2px 2px rgba(255, 255, 255, 0.55);
+    z-index: 6;
+  }
+  .pin-gold {
+    background: radial-gradient(circle at 35% 35%, #ffe066, #b8860b 70%);
+  }
+  .pin-crimson {
+    background: radial-gradient(circle at 35% 35%, #ff8a8a, #a02020 70%);
+  }
+  .pin-slate {
+    background: radial-gradient(circle at 35% 35%, #b0bec5, #455a64 70%);
+  }
+  .pin-blue {
+    background: radial-gradient(circle at 35% 35%, #90caf9, #1976d2 70%);
+  }
+
+  /* 胶带（用于英雄主义） */
+  .sticker-tape {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-3deg);
+    width: 70px;
+    height: 22px;
+    background: rgba(255, 235, 180, 0.65);
+    border-left: 1px dashed rgba(180, 140, 60, 0.3);
+    border-right: 1px dashed rgba(180, 140, 60, 0.3);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.15);
+    z-index: 6;
+  }
+  .tape-warm { background: linear-gradient(180deg, rgba(255, 220, 150, 0.75), rgba(255, 200, 120, 0.55)); }
+
+  /* 折痕（用于生命的一刹） */
+  .sticker-crease {
+    position: absolute;
+    background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.18), transparent);
+    pointer-events: none;
+    z-index: 3;
+  }
+  .crease-h { left: 0; right: 0; top: 50%; height: 1px; }
+  .crease-v { top: 0; bottom: 0; left: 50%; width: 1px; background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.18), transparent); }
+
+  /* ===== 五张贴纸的独立风格 ===== */
+
+  /* 1. 英雄主义 - 左上，最大，撕裂边缘 */
+  .sticker-hero {
+    width: 250px;
+    height: 330px;
+  }
+  .sticker-hero .sticker-inner {
+    border: 6px solid #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.18);
+    /* 不规则边缘：模拟撕裂纸张 */
+    clip-path: polygon(
+      0% 3%, 8% 0%, 25% 2%, 45% 0%, 65% 1%, 85% 0%, 100% 2%,
+      99% 25%, 100% 50%, 98% 75%, 100% 97%,
+      85% 100%, 65% 98%, 45% 100%, 25% 99%, 8% 100%, 0% 96%,
+      2% 75%, 0% 50%, 1% 25%
+    );
+  }
+  .sticker-hero .sticker-img {
+    filter: contrast(1.05) saturate(1.1);
+  }
+
+  /* 2. 神秘主义 - 右上，硫酸纸+金色渐变 */
+  .sticker-mystic {
+    width: 220px;
+    height: 280px;
+  }
+  .sticker-mystic .sticker-inner {
+    border: 4px solid rgba(255, 250, 230, 0.7);
+    box-shadow: 0 4px 10px rgba(184, 149, 65, 0.25);
+    position: relative;
+  }
+  .sticker-mystic .sticker-img {
+    opacity: 0.88;
+    filter: brightness(1.05) saturate(0.95);
+  }
+  .sticker-mystic .sticker-inner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.22) 0%, rgba(255, 165, 0, 0.08) 50%, rgba(255, 235, 180, 0.18) 100%);
+    mix-blend-mode: overlay;
+    pointer-events: none;
+  }
+
+  /* 3. 生命的一刹 - 中间偏下，泛黄旧地图，带折痕 */
+  .sticker-life {
+    width: 240px;
+    height: 200px;
+  }
+  .sticker-life .sticker-inner {
+    border: 5px solid #fbf6e6;
+    box-shadow: 0 6px 12px rgba(80, 55, 25, 0.25);
+  }
+  .sticker-life .sticker-img {
+    filter: sepia(0.45) contrast(0.95) brightness(1.05);
+  }
+  .sticker-life .sticker-inner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(255, 230, 170, 0.25) 0%, transparent 30%, transparent 70%, rgba(180, 130, 60, 0.2) 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* 4. 哲学 - 左下，极简索引卡，镜面反光 */
+  .sticker-philo {
+    width: 180px;
+    height: 230px;
+  }
+  .sticker-philo .sticker-inner {
+    background: #fafafa;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-top: 3px solid #c0392b;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+  }
+  .sticker-philo .sticker-img {
+    filter: grayscale(0.15) contrast(1.05);
+  }
+  .sticker-philo .sticker-inner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0%, transparent 35%, transparent 65%, rgba(255, 255, 255, 0.25) 100%);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* 5. 诗经 - 右下，水彩晕染 */
+  .sticker-poetry {
+    width: 200px;
+    height: 260px;
+  }
+  .sticker-poetry .sticker-inner {
+    border-radius: 80px 6px 80px 6px;
+    border: 5px solid #fff;
+    box-shadow: 0 6px 14px rgba(80, 55, 25, 0.22);
+  }
+  .sticker-poetry .sticker-img {
+    filter: saturate(1.15) brightness(1.05) contrast(0.98);
+  }
+  .sticker-poetry .sticker-inner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 80%, rgba(133, 193, 233, 0.22) 0%, transparent 35%),
+      radial-gradient(circle at 80% 20%, rgba(245, 166, 35, 0.18) 0%, transparent 35%);
+    mix-blend-mode: soft-light;
+    pointer-events: none;
+  }
+
+  /* 展开面板：内嵌式手风琴（抽屉） */
+  .sticker-expand-panel {
+    position: relative;
+    width: 100%;
+    margin-top: -1px;
+    background:
+      radial-gradient(circle at 10% 12%, rgba(255, 245, 220, 0.6), transparent 40%),
+      radial-gradient(circle at 90% 88%, rgba(245, 230, 200, 0.5), transparent 45%),
+      linear-gradient(180deg, #FFFCF1 0%, #F8F1DF 100%);
+    background-color: #FFF9E9;
+    border: 1px solid rgba(184, 149, 65, 0.28);
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    padding: 0 20px;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    box-shadow:
+      0 12px 28px rgba(80, 55, 25, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      inset 0 -1px 0 rgba(184, 149, 65, 0.08);
+    transition: max-height 0.65s var(--ease-door), opacity 0.5s ease, padding 0.65s var(--ease-door);
+    /* 米色细密纸纹 */
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(180, 145, 80, 0.07) 0, transparent 1px),
+      radial-gradient(circle at 38% 62%, rgba(180, 145, 80, 0.06) 0, transparent 1px),
+      radial-gradient(circle at 71% 27%, rgba(180, 145, 80, 0.05) 0, transparent 1px),
+      radial-gradient(circle at 88% 83%, rgba(180, 145, 80, 0.06) 0, transparent 1px),
+      radial-gradient(circle at 55% 45%, rgba(180, 145, 80, 0.05) 0, transparent 1px),
+      linear-gradient(180deg, #FFFCF1 0%, #F8F1DF 100%);
+    background-size: 22px 22px, 26px 26px, 24px 24px, 28px 28px, 30px 30px, 100% 100%;
+  }
+  .thought-sticker.expanded {
+    transform-origin: top center;
+  }
+  .thought-sticker.expanded .sticker-expand-panel {
+    max-height: 340px;
+    opacity: 1;
+    padding: 20px 20px 22px;
+    pointer-events: auto;
+    overflow-y: auto;
+  }
+
+  /* 极细半透明滚动条 */
+  .sticker-expand-panel::-webkit-scrollbar {
+    width: 3px;
+  }
+  .sticker-expand-panel::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .sticker-expand-panel::-webkit-scrollbar-thumb {
+    background: rgba(184, 149, 65, 0.35);
+    border-radius: 3px;
+  }
+  .sticker-expand-panel::-webkit-scrollbar-thumb:hover {
+    background: rgba(184, 149, 65, 0.55);
+  }
+  .sticker-expand-panel {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(184, 149, 65, 0.35) transparent;
+  }
+
+  /* 板在有贴纸展开时允许溢出 */
+  .thought-board.has-expanded {
+    overflow: visible;
+  }
+
+  /* ========== 杂志级排版 ========== */
+  .sticker-cat {
+    font-family: 'Noto Serif SC', 'Playfair Display', var(--font-serif), Georgia, 'SimSun', serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    color: #b8860b;
+    margin-bottom: 14px;
+    text-align: left;
+  }
+
+  /* 主金句 */
+  .sticker-quote-main {
+    position: relative;
+    padding-left: 2px;
+    margin-bottom: 14px;
+  }
+  .big-quote {
+    position: absolute;
+    top: -18px;
+    left: -4px;
+    font-family: 'Playfair Display', 'Noto Serif SC', Georgia, serif;
+    font-size: 72px;
+    font-weight: 700;
+    color: rgba(184, 149, 65, 0.25);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+  .sticker-quote-text {
+    font-family: 'Noto Serif SC', 'Playfair Display', var(--font-serif), 'SimSun', Georgia, serif;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: #3a2e1c;
+    text-align: left;
+    padding: 4px 6px 0 12px;
+    letter-spacing: 0.5px;
+  }
+  .sticker-quote-author {
+    font-family: 'Noto Serif SC', var(--font-serif), 'SimSun', serif;
+    font-size: 12px;
+    color: #8a7752;
+    text-align: right;
+    margin-top: 8px;
+    padding-right: 6px;
+    font-style: italic;
+  }
+
+  /* 分隔线 */
+  .sticker-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(184, 149, 65, 0.45), transparent);
+    margin: 6px 8px 14px;
+  }
+
+  /* 引用列表 */
+  .sticker-quote-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .sticker-quote-item {
+    position: relative;
+    padding: 0 2px 0 18px;
+    text-align: left;
+    margin-bottom: 1.5em;
+  }
+  .sticker-quote-item:last-child { margin-bottom: 0; }
+  .small-quote {
+    position: absolute;
+    top: -2px;
+    left: 2px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 24px;
+    color: rgba(184, 149, 65, 0.55);
+    line-height: 1;
+    font-weight: 700;
+  }
+  .sticker-quote-body {
+    font-family: 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', 'PingFang SC', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #5a4a35;
+    font-style: italic;
+  }
+  .sticker-quote-from {
+    display: block;
+    font-family: 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', serif;
+    font-size: 12px;
+    color: #8a7752;
+    margin-top: 4px;
+    text-align: right;
+    font-style: normal;
+  }
+
+  /* 关键词标签 */
+  .sticker-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed rgba(184, 149, 65, 0.35);
+  }
+  .sticker-tag {
+    font-family: 'Courier New', 'Courier', 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #6b4f1f;
+    background: rgba(255, 248, 225, 0.7);
+    border: 1px solid rgba(184, 149, 65, 0.32);
+    border-radius: 12px;
+    padding: 2px 8px;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+
+  /* 底部提示 */
+  .thought-hint {
+    position: relative;
+    z-index: 5;
+    margin-top: 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #8a7752;
+    letter-spacing: 2px;
+  }
+  .hint-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #b8860b;
+    opacity: 0.6;
+  }
+
+  /* 入场动画 */
+  .thought-section .thought-sticker {
+    opacity: 0;
+  }
+  .thought-section.visible .thought-sticker {
+    opacity: 1;
+  }
+  .thought-section.visible .thought-sticker.entrance {
+    animation: stickerDrop 0.9s var(--ease-door) both;
+  }
+  .thought-section.visible .sticker-hero.entrance { animation-delay: 0.15s; }
+  .thought-section.visible .sticker-mystic.entrance { animation-delay: 0.3s; }
+  .thought-section.visible .sticker-life.entrance { animation-delay: 0.45s; }
+  .thought-section.visible .sticker-philo.entrance { animation-delay: 0.6s; }
+  .thought-section.visible .sticker-poetry.entrance { animation-delay: 0.75s; }
+  @keyframes stickerDrop {
+    0% { opacity: 0; transform: translate(var(--tx, 0), calc(var(--ty, 0) - 40px)) rotate(var(--rot, 0deg)) scale(0.85); }
+    100% { opacity: 1; transform: translate(var(--tx, 0), var(--ty, 0)) rotate(var(--rot, 0deg)) scale(1); }
+  }
+
+  /* 响应式 */
+  @media (max-width: 768px) {
+    .thought-section { padding: 80px 16px 60px; }
+    .thought-title { font-size: 34px; letter-spacing: 3px; }
+    .thought-subtitle { font-size: 11px; letter-spacing: 0.2em; }
+    .thought-board { height: 560px; }
+    .sticker-hero { width: 170px; height: 220px; }
+    .sticker-mystic { width: 150px; height: 190px; }
+    .sticker-life { width: 160px; height: 130px; }
+    .sticker-philo { width: 120px; height: 150px; }
+    .sticker-poetry { width: 130px; height: 170px; }
+    /* 内嵌抽屉宽度与贴纸一致，不使用固定值 */
+    .sticker-expand-panel { width: 100%; box-sizing: border-box; }
+    .sticker-quote-text { font-size: 17px; }
+    .sticker-quote-body { font-size: 13px; }
+    .big-quote { font-size: 52px; top: -14px; }
+    .sticker-cat { font-size: 10px; letter-spacing: 1.5px; }
+    .sticker-label { font-size: 11px; padding: 2px 8px; }
+    .sticker-archive-no { font-size: 9px; top: 32px; }
+    .sticker-date { font-size: 9px; }
+    .sticker-tag { font-size: 10px; padding: 2px 6px; }
+  }
+  @media (max-width: 480px) {
+    .thought-board { height: 480px; }
+    .sticker-hero { width: 140px; height: 180px; }
+    .sticker-mystic { width: 120px; height: 150px; }
+    .sticker-life { width: 130px; height: 110px; }
+    .sticker-philo { width: 100px; height: 125px; }
+    .sticker-poetry { width: 110px; height: 140px; }
+    .sticker-quote-text { font-size: 15px; }
+  }
+}
+
+/* ============================================
+   自定义十字准星光标 Custom Crosshair Cursor
+   ============================================ */
+/* 仅在拥有精确指针（鼠标）的设备上隐藏系统光标 */
+@media (hover: hover) and (pointer: fine) {
+  *, *::before, *::after { cursor: none !important; }
+}
+/* JS 降级：当 JS 检测到鼠标设备时，通过 class 隐藏系统光标（兼容不报告 hover 的环境） */
+html.cursor-none, html.cursor-none *, html.cursor-none *::before, html.cursor-none *::after {
+  cursor: none !important;
+}
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 999999;
+  will-change: transform;
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}
+.custom-cursor.is-hidden { opacity: 0; }
+.custom-cursor .cursor-inner {
+  position: absolute;
+  left: -10px;
+  top: -10px;
+  width: 20px;
+  height: 20px;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.custom-cursor .cursor-inner::before,
+.custom-cursor .cursor-inner::after {
+  content: '';
+  position: absolute;
+  background: #8B7355;
+  border-radius: 1px;
+}
+.custom-cursor .cursor-inner::before {
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  transform: translateY(-50%);
+}
+.custom-cursor .cursor-inner::after {
+  left: 50%;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  transform: translateX(-50%);
+}
+/* hover 可交互元素：旋转 45° + 放大 1.2 */
+.custom-cursor.is-hover .cursor-inner {
+  transform: rotate(45deg) scale(1.2);
+}
+/* 鼠标按下：轻微缩小 */
+.custom-cursor.is-down .cursor-inner {
+  transform: scale(0.85);
+}
+.custom-cursor.is-hover.is-down .cursor-inner {
+  transform: rotate(45deg) scale(1.0);
+}
+/* 触屏设备隐藏自定义光标 */
+@media (hover: none), (pointer: coarse) {
+  .custom-cursor { display: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- 自定义十字准星光标 Custom Crosshair Cursor -->
+<div class="custom-cursor is-hidden" id="customCursor" aria-hidden="true">
+  <div class="cursor-inner"></div>
+</div>
+
+<!-- 网络/图片加载失败提示横幅 -->
+<div class="network-banner" id="networkBanner">
+  <span id="networkBannerMsg">⚠ 检测到图片资源未加载，若为首次部署请确认所有图片文件已一并上传。</span>
+  <button onclick="location.reload()">重新加载</button>
+</div>
+
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- 阅读进度条：右侧极细浅金色 -->
+<div class="reading-progress" id="readingProgress" aria-hidden="true">
+  <div class="reading-progress-bar" id="readingProgressBar"></div>
+</div>
+
+<!-- ============ Section 1: Hero ============ -->
+<section class="hero" id="hero">
+  <div class="light-blob blob-1 parallax" data-speed="0.3"></div>
+  <div class="light-blob blob-2 parallax" data-speed="0.5"></div>
+  <div class="light-blob blob-3 parallax" data-speed="0.4"></div>
+  <canvas id="starCanvas"></canvas>
+
+  <div class="hero-content">
+    <h1 class="name-cn parallax" data-speed="0.15">张誉馨</h1>
+    <h2 class="name-en parallax" data-speed="0.2">Vespera</h2>
+
+    <div class="avatar-wrap parallax" data-speed="0.25">
+      <div class="avatar-ring"></div>
+      <img src="头像.png" alt="张誉馨头像" class="avatar" id="avatar" data-fallback-text="张誉馨 · Vespera">
+    </div>
+
+    <p class="motto parallax" data-speed="0.3">The best is yet to come.</p>
+  </div>
+
+  <div class="scroll-hint">SCROLL</div>
+</section>
+
+<!-- ============ Section 2: Contact & Identity ============ -->
+<section class="identity-section" id="identity">
+  <!-- 背景装饰：右上角暖色光晕 + 极淡噪点 -->
+  <div class="identity-bg-glow"></div>
+  <div class="identity-bg-noise"></div>
+
+  <div class="identity-card" id="identityCard">
+    <!-- 左栏：Connect（独立卡片） -->
+    <div class="col-left">
+      <div class="col-title">CONNECT</div>
+      <div class="name-group">
+        <div class="nc">张誉馨</div>
+        <div class="ne">Vespera</div>
+      </div>
+      <ul class="contact-list">
+        <li>
+          <span class="icon icon-svg" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#5A6B7C" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L20 13l2 5v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>
+            </svg>
+          </span>
+          <span class="label">Mobile</span>
+          <span class="value">18109047352</span>
+        </li>
+        <li>
+          <span class="icon icon-svg" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#5A6B7C" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              <circle cx="9" cy="11" r="0.6" fill="#5A6B7C"/>
+              <circle cx="13" cy="11" r="0.6" fill="#5A6B7C"/>
+              <circle cx="17" cy="11" r="0.6" fill="#5A6B7C"/>
+            </svg>
+          </span>
+          <span class="label">WeChat</span>
+          <span class="value">18109047352</span>
+        </li>
+        <li>
+          <span class="icon icon-svg" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#5A6B7C" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="M3 6l9 7 9-7"/>
+            </svg>
+          </span>
+          <span class="label">Email</span>
+          <span class="value">2175881259@qq.com</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- 右栏：Profile（独立卡片） -->
+    <div class="col-right">
+      <div class="col-title">PROFILE</div>
+      <div class="school-row">
+        <span class="school-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#4D79A7" stroke-width="1.5">
+            <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/>
+            <path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/>
+          </svg>
+        </span>
+        <span class="school-label">SCHOOL</span>
+        <span class="school-value">中国矿业大学</span>
+      </div>
+
+      <div class="tags">
+        <span class="tag tag-blue">未来探索者</span>
+        <span class="tag tag-rose">理性浪漫派</span>
+        <span class="tag tag-yellow">INTJ</span>
+        <span class="tag tag-green">文艺青年</span>
+      </div>
+
+      <!-- 座右铭：双引号装饰 + 斜体衬线体 -->
+      <div class="motto-wrap">
+        <span class="motto-quote-mark" aria-hidden="true">“</span>
+        <div class="quote" id="quote">
+          <span class="cursor"></span>
+        </div>
+      </div>
+
+      <div class="quote-secondary">知行合一　卑以自牧</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Section 2.5: 思想档案室 ============ -->
+<section class="thought-section" id="thoughtArchive">
+  <!-- 软木板装饰角 -->
+  <div class="board-corner corner-tl"></div>
+  <div class="board-corner corner-tr"></div>
+  <div class="board-corner corner-bl"></div>
+  <div class="board-corner corner-br"></div>
+
+  <div class="thought-header">
+    <div class="thought-eyebrow">CHAPTER · 03</div>
+    <h2 class="thought-title">思想档案室</h2>
+    <p class="thought-subtitle">THOUGHT ARCHIVE · 拖拽贴纸 · 点击展开 · 滑动归位</p>
+  </div>
+
+  <div class="thought-board" id="thoughtBoard">
+    <!-- 1. 英雄主义 - 左上，最大，撕裂边缘 -->
+    <div class="thought-sticker sticker-hero" data-sticker="hero">
+      <div class="sticker-tape tape-warm"></div>
+      <div class="sticker-inner">
+        <img src="45.jpg" alt="英雄主义" class="sticker-img" loading="lazy">
+        <div class="sticker-label">英雄主义</div>
+        <div class="sticker-archive-no">ARCHIVE-001</div>
+        <div class="sticker-date">1942.03.15</div>
+      </div>
+      <div class="sticker-expand-panel">
+        <div class="sticker-cat">HEROISM · 英雄主义</div>
+        <div class="sticker-quote-main">
+          <span class="big-quote">“</span>
+          <p class="sticker-quote-text">登上顶峰的斗争本身足以充实人的心灵。应该设想，西西弗斯是幸福的。</p>
+          <p class="sticker-quote-author">——加缪</p>
+        </div>
+        <div class="sticker-divider"></div>
+        <div class="sticker-quote-list">
+          <div class="sticker-quote-item">
+            <span class="small-quote">“</span>
+            <span class="sticker-quote-body">世界上只有一种真正的英雄主义，那就是在认清生活的真相之后依然热爱生活。</span>
+            <span class="sticker-quote-from">——罗曼·罗兰</span>
+          </div>
+          <div class="sticker-quote-item">
+            <span class="small-quote">“</span>
+            <span class="sticker-quote-body">真的猛士，敢于直面惨淡的人生，敢于正视淋漓的鲜血。</span>
+            <span class="sticker-quote-from">——鲁迅</span>
+          </div>
+        </div>
+        <div class="sticker-tags">
+          <span class="sticker-tag">#西西弗斯</span>
+          <span class="sticker-tag">#加缪</span>
+          <span class="sticker-tag">#罗曼·罗兰</span>
+          <span class="sticker-tag">#鲁迅</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. 神秘主义 - 右上，硫酸纸+金色渐变 -->
+    <div class="thought-sticker sticker-mystic" data-sticker="mystic">
+      <div class="sticker-pin pin-gold"></div>
+      <div class="sticker-inner">
+        <img src="42.jpg" alt="神秘主义" class="sticker-img" loading="lazy">
+        <div class="sticker-label">神秘主义</div>
+        <div class="sticker-archive-no">ARCHIVE-002</div>
+        <div class="sticker-date">1967.08.22</div>
+      </div>
+      <div class="sticker-expand-panel">
+        <div class="sticker-cat">MYSTICISM · 神秘主义</div>
+        <div class="sticker-quote-main">
+          <span class="big-quote">“</span>
+          <p class="sticker-quote-text">爱乃头等要务。审视世界、解释世界或藐视世界，或许是思想家的事。我唯一的事，是爱这个世界。</p>
+          <p class="sticker-quote-author">——《悉达多》</p>
+        </div>
+        <div class="sticker-divider"></div>
+        <div class="sticker-quote-list">
+          <div class="sticker-quote-item">
+            <span class="small-quote">“</span>
+            <span class="sticker-quote-body">意义和本质绝非隐藏在事物背后，它们就在事物当中，在一切事物当中。</span>
+          </div>
+          <div class="sticker-quote-item">
+            <span class="small-quote">“</span>
+            <span class="sticker-quote-body">伤口是光进入你内心的地方……每一道裂痕，都是神明温柔的馈赠。</span>
+            <span class="sticker-quote-from">——鲁米</span>
+          </div>
+          <div class="sticker-quote-item">
+            <span class="small-quote">“</span>
+            <span class="sticker-quote-body">你并非沧海一粟……你的内在本就蕴藏整个宇宙的力量与温柔。</span>
+          </div>
+        </div>
+        <div class="sticker-tags">
+          <span class="sticker-tag">#悉达多</span>
+          <span class="sticker-tag">#鲁米</span>
+          <span class="sticker-tag">#神性</span>
+          <span class="sticker-tag">#光之裂痕</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. 生命的一刹 - 中间偏下，泛黄旧地图，带折痕 -->
+    <div class="thought-sticker sticker-life" data-sticker="life">
+      <div class="sticker-pin pin-crimson"></div>
+      <div class="sticker-inner">
+        <img src="43.jpg" alt="生命的一刹" class="sticker-img" loading="lazy">
+        <div class="sticker-label">生命的一刹</div>
+        <div class="sticker-archive-no">ARCHIVE-003</div>
+        <div class="sticker-date">2001.11.07</div>
+        <div class="sticker-crease crease-h"></div>
+        <div class="sticker-crease crease-v"></div>
+      </div>
+      <div class="sticker-expand-panel">
+        <div class="sticker-cat">MOMENT · 生命的一刹</div>
+        <div class="sticker-quote-main">
+          <span class="big-quote">“</span>
+          <p class="sticker-quote-text">一束阳光中悬停的一粒微尘。</p>
+          <p class="sticker-quote-author">——卡尔·萨根</p>
+        </div>
+        <div class="sticker-divider"></div>
+        <div class="sticker-quote-list">
+          <div class="sticker-quote-item">
+            <span class="small-quote">“</span>
+            <span class="sticker-quote-body">我们在阳光下虽只有短暂瞬间，却还肩负着找出自身意义的崇高使命。</span>
+            <span class="sticker-quote-from">——《直到时间的尽头》</span>
+          </div>
+          <div class="sticker-quote-item">
+            <span class="small-quote">“</span>
+            <span class="sticker-quote-body">历史从无正义，胜利者获得全部。</span>
+            <span class="sticker-quote-from">——《人类简史》</span>
+          </div>
+        </div>
+        <div class="sticker-tags">
+          <span class="sticker-tag">#卡尔·萨根</span>
+          <span class="sticker-tag">#人类简史</span>
+          <span class="sticker-tag">#微尘</span>
+          <span class="sticker-tag">#意义使命</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. 哲学 - 左下，极简索引卡，镜面反光 -->
+    <div class="thought-sticker sticker-philo" data-sticker="philo">
+      <div class="sticker-pin pin-slate"></div>
+      <div class="sticker-inner">
+        <img src="46.jpg" alt="哲学" class="sticker-img" loading="lazy">
+        <div class="sticker-label">哲学</div>
+        <div class="sticker-archive-no">ARCHIVE-004</div>
+        <div class="sticker-date">1955.06.30</div>
+      </div>
+      <div class="sticker-expand-panel">
+        <div class="sticker-cat">PHILOSOPHY · 哲学</div>
+        <div class="sticker-quote-main">
+          <span class="big-quote">“</span>
+          <p class="sticker-quote-text">在隆冬，我终于知道，我身上有一个不可战胜的夏天。</p>
+          <p class="sticker-quote-author">——加缪</p>
+        </div>
+        <div class="sticker-divider"></div>
+        <div class="sticker-quote-list">
+          <div class="sticker-quote-item">
+            <span class="small-quote">“</span>
+            <span class="sticker-quote-body">存在先于本质，人是自由的，他人即地狱。</span>
+            <span class="sticker-quote-from">——萨特</span>
+          </div>
+          <div class="sticker-quote-item">
+            <span class="small-quote">“</span>
+            <span class="sticker-quote-body">人无法改变他人的想法和宇宙，人是非常渺小的，所以人生是没有意义的。</span>
+            <span class="sticker-quote-from">——尼采</span>
+          </div>
+        </div>
+        <div class="sticker-tags">
+          <span class="sticker-tag">#萨特</span>
+          <span class="sticker-tag">#尼采</span>
+          <span class="sticker-tag">#存在先于本质</span>
+          <span class="sticker-tag">#不可战胜的夏天</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. 诗经 - 右下，水彩晕染 -->
+    <div class="thought-sticker sticker-poetry" data-sticker="poetry">
+      <div class="sticker-pin pin-blue"></div>
+      <div class="sticker-inner">
+        <img src="41.jpg" alt="诗经" class="sticker-img" loading="lazy">
+        <div class="sticker-label">诗经</div>
+        <div class="sticker-archive-no">ARCHIVE-005</div>
+        <div class="sticker-date">1938.01.12</div>
+      </div>
+      <div class="sticker-expand-panel">
+        <div class="sticker-cat">SHIJING · 诗经</div>
+        <div class="sticker-quote-main">
+          <span class="big-quote">“</span>
+          <p class="sticker-quote-text">有匪君子，如切如磋，如琢如磨。</p>
+          <p class="sticker-quote-author">——《国风·卫风·淇奥》</p>
+        </div>
+        <div class="sticker-divider"></div>
+        <div class="sticker-quote-list">
+          <div class="sticker-quote-item">
+            <span class="small-quote">“</span>
+            <span class="sticker-quote-body">瞻彼淇奥，绿竹猗猗……瑟兮僩兮，赫兮咺兮，有匪君子，终不可谖兮。</span>
+          </div>
+        </div>
+        <div class="sticker-tags">
+          <span class="sticker-tag">#国风·卫风</span>
+          <span class="sticker-tag">#淇奥</span>
+          <span class="sticker-tag">#君子如琢</span>
+          <span class="sticker-tag">#终不可谖</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="thought-hint">
+    <span class="hint-dot"></span>
+    <span>拖拽贴纸自由摆放　·　轻点展开文字　·　滑离本页贴纸自动归位</span>
+    <span class="hint-dot"></span>
+  </div>
+</section>
+
+<!-- ============ Section 3: Core Interaction ============ -->
+<section class="core-section" id="core">
+  <h2 class="core-title">作品集</h2>
+  <p class="core-subtitle">PORTFOLIO · 悬停以推开</p>
+
+  <div class="core-bg-blob yellow"></div>
+  <div class="core-bg-blob green"></div>
+
+  <div class="cards-container" id="cardsContainer">
+    <!-- Card 1: Creative Design -->
+    <div class="door-card" data-card="1">
+      <div class="card-header">
+        <div class="card-num">01 / 03</div>
+        <div class="card-title-cn">创意设计</div>
+        <div class="card-title-en">Creative Design</div>
+      </div>
+      <div class="card-body">
+        <div class="card-preview">
+          <img src="a.jpg" alt="创意设计预览" class="card-preview-thumb">
+        </div>
+        <div class="gallery">
+          <img src="a.jpg" alt="创意设计 a" loading="lazy">
+          <img src="b.jpg" alt="创意设计 b" loading="lazy">
+          <img src="c.jpg" alt="创意设计 c" loading="lazy">
+          <img src="d.jpg" alt="创意设计 d" loading="lazy">
+        </div>
+      </div>
+      <div class="card-arrow" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="13 6 19 12 13 18"></polyline>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Card 2: Honors -->
+    <div class="door-card" data-card="2">
+      <div class="card-header">
+        <div class="card-num">02 / 03</div>
+        <div class="card-title-cn">荣誉证书</div>
+        <div class="card-title-en">Honors</div>
+      </div>
+      <div class="card-body">
+        <div class="card-preview">
+          <!-- 证书封面：梵高《盛开的杏花》（36.png）；hover 时叠加磨砂玻璃遮罩并显示 gallery 内证书缩略图 -->
+          <div class="cert-cover" role="img" aria-label="荣誉证书封面 - 盛开的杏花">
+            <img src="36.png" alt="盛开的杏花封面" class="cert-cover-img" loading="lazy">
+            <div class="cert-cover-overlay"></div>
+          </div>
+        </div>
+        <div class="gallery">
+          <img src="1.png" alt="证书 1" loading="lazy">
+          <img src="2.png" alt="证书 2" loading="lazy">
+          <img src="3.png" alt="证书 3" loading="lazy">
+          <img src="4.png" alt="证书 4" loading="lazy">
+          <img src="5.jpg" alt="证书 5" loading="lazy">
+          <img src="6.jpg" alt="证书 6" loading="lazy">
+          <img src="7.png" alt="证书 7" loading="lazy">
+          <img src="8.png" alt="证书 8" loading="lazy">
+        </div>
+      </div>
+      <div class="card-arrow" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="13 6 19 12 13 18"></polyline>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Card 3: More Works -->
+    <div class="door-card" data-card="3">
+      <div class="card-header">
+        <div class="card-num">03 / 03</div>
+        <div class="card-title-cn">更多作品</div>
+        <div class="card-title-en">More Works</div>
+      </div>
+      <div class="card-body">
+        <!-- 更多作品预览：34.jpg、35.jpg 错位堆叠；hover 时展开为横向排列 + 磨砂玻璃质感 -->
+        <div class="card-preview">
+          <div class="more-works-stack">
+            <img src="34.jpg" alt="更多作品 1" class="mw-stack-img" loading="lazy">
+            <img src="35.jpg" alt="更多作品 2" class="mw-stack-img" loading="lazy">
+          </div>
+        </div>
+      </div>
+      <div class="card-arrow" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="13 6 19 12 13 18"></polyline>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 图片灯箱 -->
+<div class="lightbox" id="lightbox">
+  <span class="lightbox-close" id="lightboxClose">×</span>
+  <img src="" alt="预览" id="lightboxImg">
+</div>
+
+<!-- ============ Section 3.5: Vespera 项目展示区（暖色磨砂玻璃） ============ -->
+<section class="vespera-projects" id="projects">
+  <div class="vespera-projects-header">
+    <div class="vespera-projects-label">Portfolio &nbsp;·&nbsp; 项目展示</div>
+    <h2 class="vespera-projects-title">AI 编<span class="vespera-highlight">程</span>实战</h2>
+    <p class="vespera-projects-sub">Three Projects · Crafted with Curiosity</p>
+  </div>
+
+  <div class="vespera-projects-list" id="projectsList">
+    <!-- 01 星空 -->
+    <div class="vespera-project-card" data-project="1">
+      <div class="vespera-project-corner"></div>
+      <!-- 3D 立方体画廊：hover 时从右下方滑入，可拖拽/滚轮旋转 -->
+      <div class="cube-stage" data-cube>
+        <div class="cube-scene">
+          <div class="cube">
+            <div class="cube-face cube-face-front" style="background-image:url('25.jpg')"></div>
+            <div class="cube-face cube-face-back" style="background-image:url('26.jpg')"></div>
+            <div class="cube-face cube-face-right" style="background-image:url('27.jpg')"></div>
+            <div class="cube-face cube-face-left" style="background-image:url('28.jpg')"></div>
+            <div class="cube-face cube-face-top" style="background-image:url('25.jpg')"></div>
+            <div class="cube-face cube-face-bottom" style="background-image:url('26.jpg')"></div>
+          </div>
+        </div>
+        <div class="cube-hint">拖拽 · 滚轮旋转</div>
+      </div>
+      <div class="vespera-project-number">01</div>
+      <div class="vespera-project-title">星空<span class="vespera-en">Starry Night</span></div>
+      <div class="vespera-project-subtitle">基于 Gemini + 零前端代码基础的动态视觉网站，呈现梦幻星空粒子效果。</div>
+    </div>
+
+    <!-- 02 坦克大战 -->
+    <div class="vespera-project-card" data-project="2">
+      <div class="vespera-project-corner"></div>
+      <div class="cube-stage" data-cube>
+        <div class="cube-scene">
+          <div class="cube">
+            <div class="cube-face cube-face-front" style="background-image:url('22.jpg')"></div>
+            <div class="cube-face cube-face-back" style="background-image:url('23.jpg')"></div>
+            <div class="cube-face cube-face-right" style="background-image:url('24.jpg')"></div>
+            <div class="cube-face cube-face-left" style="background-image:url('22.jpg')"></div>
+            <div class="cube-face cube-face-top" style="background-image:url('23.jpg')"></div>
+            <div class="cube-face cube-face-bottom" style="background-image:url('24.jpg')"></div>
+          </div>
+        </div>
+        <div class="cube-hint">拖拽 · 滚轮旋转</div>
+      </div>
+      <div class="vespera-project-number">02</div>
+      <div class="vespera-project-title">坦克大战<span class="vespera-en">Battle City</span></div>
+      <div class="vespera-project-subtitle">经典游戏复刻版，支持双人联机对战，采用纯前端技术实现。</div>
+    </div>
+
+    <!-- 03 粒子交互 -->
+    <div class="vespera-project-card" data-project="3">
+      <div class="vespera-project-corner"></div>
+      <div class="cube-stage" data-cube>
+        <div class="cube-scene">
+          <div class="cube">
+            <div class="cube-face cube-face-front" style="background-image:url('29.jpg')"></div>
+            <div class="cube-face cube-face-back" style="background-image:url('30.jpg')"></div>
+            <div class="cube-face cube-face-right" style="background-image:url('31.jpg')"></div>
+            <div class="cube-face cube-face-left" style="background-image:url('32.jpg')"></div>
+            <div class="cube-face cube-face-top" style="background-image:url('33.jpg')"></div>
+            <div class="cube-face cube-face-bottom" style="background-image:url('29.jpg')"></div>
+          </div>
+        </div>
+        <div class="cube-hint">拖拽 · 滚轮旋转</div>
+      </div>
+      <div class="vespera-project-number">03</div>
+      <div class="vespera-project-title">粒子交互<span class="vespera-en">Moon Particle</span></div>
+      <div class="vespera-project-subtitle">系统提示词调优 + 固定提示词 + 私人 AI 雇员，实现高度自定义的粒子交互体验。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 全屏沉浸式 3D 展示层（Overlay） ============ -->
+<div class="cube-overlay" id="cubeOverlay" aria-hidden="true">
+  <div class="cube-overlay-bg"></div>
+  <button class="cube-overlay-close" id="cubeOverlayClose" aria-label="关闭">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="18" y1="6" x2="6" y2="18"></line>
+      <line x1="6" y1="6" x2="18" y2="18"></line>
+    </svg>
+  </button>
+  <div class="cube-overlay-header">
+    <div class="cube-overlay-num" id="cubeOverlayNum">01</div>
+    <div class="cube-overlay-title" id="cubeOverlayTitle">星空 · Starry Night</div>
+  </div>
+  <div class="cube-overlay-stage" id="cubeOverlayStage">
+    <div class="cube-overlay-scene">
+      <div class="cube-overlay-cube" id="cubeOverlayCube">
+        <div class="cube-face cube-face-front"></div>
+        <div class="cube-face cube-face-back"></div>
+        <div class="cube-face cube-face-right"></div>
+        <div class="cube-face cube-face-left"></div>
+        <div class="cube-face cube-face-top"></div>
+        <div class="cube-face cube-face-bottom"></div>
+      </div>
+    </div>
+  </div>
+  <div class="cube-overlay-hint">拖拽旋转 · 滚轮缩放</div>
+</div>
+
+<!-- ============ Section 3.6: More Works（更多作品 · PPT 展示） ============ -->
+<section class="mw-section" id="moreWorks">
+  <!-- 科技网格背景（鼠标视差） -->
+  <div class="mw-grid" id="mwGrid"></div>
+
+  <div class="mw-header">
+    <div class="mw-header-left">
+      <div class="mw-label">More Works</div>
+      <h2 class="mw-title-cn">更多作品 · <span class="mw-accent">逻辑与呈现</span></h2>
+    </div>
+    <div class="mw-header-hint">
+      <span>拖拽 · 滚轮 · 点击聚焦</span>
+      <span class="mw-arrow">⟳</span>
+    </div>
+  </div>
+
+  <!-- 3D 旋转木马舞台 -->
+  <div class="mw-stage" id="mwStage">
+    <div class="mw-scene">
+      <!-- 环形阵列容器：JS 控制 rotateY -->
+      <div class="mw-carousel" id="mwCarousel">
+        <!-- 卡片 01 -->
+        <div class="mw-card3d" data-mw-src="12.jpg" data-mw-index="0">
+          <div class="mw-card3d-inner">
+            <div class="mw-card3d-face mw-card3d-front">
+              <div class="mw-card3d-num">01</div>
+              <img src="12.jpg" alt="项目路演 PPT" class="mw-card3d-img" data-fallback-text="项目路演" loading="lazy">
+              <div class="mw-card3d-overlay">
+                <div class="mw-card3d-title">项目路演 PPT</div>
+                <div class="mw-card3d-sub">Project Pitch</div>
+              </div>
+            </div>
+            <div class="mw-card3d-face mw-card3d-back">
+              <div class="mw-card3d-tag">战略规划</div>
+              <div class="mw-card3d-tag-en">Strategy</div>
+            </div>
+          </div>
+        </div>
+        <!-- 卡片 02 -->
+        <div class="mw-card3d" data-mw-src="13.jpg" data-mw-index="1">
+          <div class="mw-card3d-inner">
+            <div class="mw-card3d-face mw-card3d-front">
+              <div class="mw-card3d-num">02</div>
+              <img src="13.jpg" alt="技术汇报 PPT" class="mw-card3d-img" data-fallback-text="技术汇报" loading="lazy">
+              <div class="mw-card3d-overlay">
+                <div class="mw-card3d-title">技术汇报 PPT</div>
+                <div class="mw-card3d-sub">Tech Report</div>
+              </div>
+            </div>
+            <div class="mw-card3d-face mw-card3d-back">
+              <div class="mw-card3d-tag">技术汇报</div>
+              <div class="mw-card3d-tag-en">Tech Report</div>
+            </div>
+          </div>
+        </div>
+        <!-- 卡片 03 -->
+        <div class="mw-card3d" data-mw-src="14.jpg" data-mw-index="2">
+          <div class="mw-card3d-inner">
+            <div class="mw-card3d-face mw-card3d-front">
+              <div class="mw-card3d-num">03</div>
+              <img src="14.jpg" alt="产品方案 PPT" class="mw-card3d-img" data-fallback-text="产品方案" loading="lazy">
+              <div class="mw-card3d-overlay">
+                <div class="mw-card3d-title">产品方案 PPT</div>
+                <div class="mw-card3d-sub">Product Proposal</div>
+              </div>
+            </div>
+            <div class="mw-card3d-face mw-card3d-back">
+              <div class="mw-card3d-tag">产品方案</div>
+              <div class="mw-card3d-tag-en">Product</div>
+            </div>
+          </div>
+        </div>
+        <!-- 卡片 04 -->
+        <div class="mw-card3d" data-mw-src="15.jpg" data-mw-index="3">
+          <div class="mw-card3d-inner">
+            <div class="mw-card3d-face mw-card3d-front">
+              <div class="mw-card3d-num">04</div>
+              <img src="15.jpg" alt="战略规划 PPT" class="mw-card3d-img" data-fallback-text="战略规划" loading="lazy">
+              <div class="mw-card3d-overlay">
+                <div class="mw-card3d-title">战略规划 PPT</div>
+                <div class="mw-card3d-sub">Strategy Plan</div>
+              </div>
+            </div>
+            <div class="mw-card3d-face mw-card3d-back">
+              <div class="mw-card3d-tag">战略规划</div>
+              <div class="mw-card3d-tag-en">Strategy</div>
+            </div>
+          </div>
+        </div>
+        <!-- 卡片 05 -->
+        <div class="mw-card3d" data-mw-src="16.jpg" data-mw-index="4">
+          <div class="mw-card3d-inner">
+            <div class="mw-card3d-face mw-card3d-front">
+              <div class="mw-card3d-num">05</div>
+              <img src="16.jpg" alt="复盘总结 PPT" class="mw-card3d-img" data-fallback-text="复盘总结" loading="lazy">
+              <div class="mw-card3d-overlay">
+                <div class="mw-card3d-title">复盘总结 PPT</div>
+                <div class="mw-card3d-sub">Review & Summary</div>
+              </div>
+            </div>
+            <div class="mw-card3d-face mw-card3d-back">
+              <div class="mw-card3d-tag">复盘总结</div>
+              <div class="mw-card3d-tag-en">Review</div>
+            </div>
+          </div>
+        </div>
+        <!-- 卡片 06 -->
+        <div class="mw-card3d" data-mw-src="17.jpg" data-mw-index="5">
+          <div class="mw-card3d-inner">
+            <div class="mw-card3d-face mw-card3d-front">
+              <div class="mw-card3d-num">06</div>
+              <img src="17.jpg" alt="创意提案 PPT" class="mw-card3d-img" data-fallback-text="创意提案" loading="lazy">
+              <div class="mw-card3d-overlay">
+                <div class="mw-card3d-title">创意提案 PPT</div>
+                <div class="mw-card3d-sub">Creative Brief</div>
+              </div>
+            </div>
+            <div class="mw-card3d-face mw-card3d-back">
+              <div class="mw-card3d-tag">创意提案</div>
+              <div class="mw-card3d-tag-en">Creative</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 倒影层 -->
+    <div class="mw-reflection" aria-hidden="true">
+      <div class="mw-reflection-inner" id="mwReflection"></div>
+    </div>
+  </div>
+
+  <!-- 当前聚焦卡片信息显示 -->
+  <div class="mw-focus-info" id="mwFocusInfo">
+    <div class="mw-focus-num" id="mwFocusNum">01</div>
+    <div class="mw-focus-text">
+      <div class="mw-focus-title" id="mwFocusTitle">项目路演 PPT</div>
+      <div class="mw-focus-sub" id="mwFocusSub">Project Pitch</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Section 4: Footer ============ -->
+<section class="footer-section" id="footer">
+  <canvas id="footerStars"></canvas>
+
+  <h2 class="footer-title">梦开始的地方</h2>
+
+  <div class="logo-container">
+    <img src="浪尖logo.png" alt="浪尖 Logo" class="footer-logo" data-fallback-text="浪尖">
+  </div>
+
+  <p class="footer-text">期待与你并肩同行</p>
+  <p class="footer-text-en">LOOKING FORWARD TO WALKING WITH YOU</p>
+
+  <div class="footer-bottom">
+    © 2026 VESPERA · ZHANG YUXIN · ALL RIGHTS RESERVED
+  </div>
+</section>
+
+<script>
+(function() {
+  'use strict';
+
+  /* ============ 图片加载失败统一降级 ============ */
+  let imgFailCount = 0;
+  const networkBanner = document.getElementById('networkBanner');
+  const networkBannerMsg = document.getElementById('networkBannerMsg');
+
+  function handleImgError(img) {
+    if (img.dataset.fallbackApplied) return;
+    img.dataset.fallbackApplied = '1';
+    imgFailCount++;
+    // 加上降级样式类（头像单独处理）
+    if (img.id === 'avatar') {
+      img.classList.add('image-fallback', 'avatar-fallback');
+    } else {
+      img.classList.add('image-fallback');
+    }
+    // 如果已经加载失败多次，显示顶部横幅
+    if (imgFailCount >= 3 && networkBanner) {
+      const msg = `⚠ 检测到 ${imgFailCount} 张图片未加载。` +
+        `若为首次部署，请把 index.html 及所有 jpg/png 图片一并上传到 Netlify。`;
+      networkBannerMsg.textContent = msg;
+      networkBanner.classList.add('show');
+    }
+  }
+
+  // 捕获所有图片的 error 事件（事件委托）
+  document.addEventListener('error', (e) => {
+    const target = e.target;
+    if (target && target.tagName === 'IMG') {
+      handleImgError(target);
+    }
+  }, true);
+
+  // 给所有 img 绑定 onerror（双保险）
+  document.querySelectorAll('img').forEach(img => {
+    if (!img.dataset.delegated) {
+      img.dataset.delegated = '1';
+      img.addEventListener('error', () => handleImgError(img));
+      // 对头像/logo 提前设置降级文案
+      if (!img.dataset.fallbackText) {
+        img.dataset.fallbackText = img.alt || '';
+      }
+    }
+  });
+
+  // 网络状态检测
+  if (navigator.onLine === false) {
+    if (networkBanner) {
+      networkBannerMsg.textContent = '⚠ 当前离线，请检查网络连接后重试。';
+      networkBanner.classList.add('show');
+    }
+  } else {
+    window.addEventListener('offline', () => {
+      if (networkBanner) {
+        networkBannerMsg.textContent = '⚠ 网络已断开，请检查网络连接。';
+        networkBanner.classList.add('show');
+      }
+    });
+  }
+
+  /* ============ 鼠标跟随光源 ============ */
+  const cursorGlow = document.getElementById('cursorGlow');
+  let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
+  let glowX = mouseX, glowY = mouseY;
+
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+  });
+
+  function animateCursor() {
+    glowX += (mouseX - glowX) * 0.15;
+    glowY += (mouseY - glowY) * 0.15;
+    cursorGlow.style.left = glowX + 'px';
+    cursorGlow.style.top = glowY + 'px';
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+
+  /* ============ Hero 星尘画布 ============ */
+  const starCanvas = document.getElementById('starCanvas');
+  const starCtx = starCanvas.getContext('2d');
+  let stars = [];
+  let starMouseX = 0, starMouseY = 0;
+
+  function resizeStarCanvas() {
+    starCanvas.width = starCanvas.offsetWidth;
+    starCanvas.height = starCanvas.offsetHeight;
+  }
+  resizeStarCanvas();
+  window.addEventListener('resize', resizeStarCanvas);
+
+  function initStars() {
+    stars = [];
+    const count = Math.floor((starCanvas.width * starCanvas.height) / 12000);
+    for (let i = 0; i < count; i++) {
+      stars.push({
+        x: Math.random() * starCanvas.width,
+        y: Math.random() * starCanvas.height,
+        baseX: 0, baseY: 0,
+        r: Math.random() * 1.8 + 0.4,
+        vx: (Math.random() - 0.5) * 0.3,
+        vy: (Math.random() - 0.5) * 0.3,
+        opacity: Math.random() * 0.6 + 0.2,
+        twinkle: Math.random() * Math.PI * 2,
+        color: ['#C5A065', '#D4B57A', '#B8941F', '#E8D4A8'][Math.floor(Math.random() * 4)]
+      });
+      stars[i].baseX = stars[i].x;
+      stars[i].baseY = stars[i].y;
+    }
+  }
+  initStars();
+  window.addEventListener('resize', initStars);
+
+  starCanvas.addEventListener('mousemove', (e) => {
+    const rect = starCanvas.getBoundingClientRect();
+    starMouseX = e.clientX - rect.left;
+    starMouseY = e.clientY - rect.top;
+  });
+  // 全局鼠标位置（相对hero）
+  const heroEl = document.getElementById('hero');
+  document.addEventListener('mousemove', (e) => {
+    const rect = heroEl.getBoundingClientRect();
+    starMouseX = e.clientX - rect.left;
+    starMouseY = e.clientY - rect.top;
+  });
+
+  function drawStars() {
+    starCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+    const time = Date.now() * 0.001;
+
+    stars.forEach((s, i) => {
+      // 鼠标扰动
+      const dx = s.x - starMouseX;
+      const dy = s.y - starMouseY;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      const force = Math.max(0, 1 - dist / 150);
+
+      s.x += s.vx + (dx / (dist + 1)) * force * 1.5;
+      s.y += s.vy + (dy / (dist + 1)) * force * 1.5;
+
+      // 边界回弹
+      if (s.x < 0 || s.x > starCanvas.width) s.vx *= -1;
+      if (s.y < 0 || s.y > starCanvas.height) s.vy *= -1;
+      s.x = Math.max(0, Math.min(starCanvas.width, s.x));
+      s.y = Math.max(0, Math.min(starCanvas.height, s.y));
+
+      // 缓慢回归
+      s.x += (s.baseX - s.x) * 0.008;
+      s.y += (s.baseY - s.y) * 0.008;
+
+      const twinkleOp = (Math.sin(time * 2 + s.twinkle) + 1) / 2 * 0.5 + 0.3;
+      const finalOp = Math.min(1, s.opacity * twinkleOp + force * 0.5);
+
+      starCtx.beginPath();
+      starCtx.arc(s.x, s.y, s.r + force * 1.5, 0, Math.PI * 2);
+      const hex = s.color.replace('#', '');
+      const r = parseInt(hex.substring(0, 2), 16);
+      const g = parseInt(hex.substring(2, 4), 16);
+      const b = parseInt(hex.substring(4, 6), 16);
+      starCtx.fillStyle = `rgba(${r}, ${g}, ${b}, ${finalOp})`;
+      starCtx.shadowBlur = 8;
+      starCtx.shadowColor = s.color;
+      starCtx.fill();
+      starCtx.shadowBlur = 0;
+    });
+
+    requestAnimationFrame(drawStars);
+  }
+  drawStars();
+
+  /* ============ 视差滚动 ============ */
+  const parallaxEls = document.querySelectorAll('.parallax');
+  let lastScrollY = 0;
+  let ticking = false;
+
+  function updateParallax() {
+    const scrollY = window.scrollY;
+    parallaxEls.forEach(el => {
+      const speed = parseFloat(el.dataset.speed) || 0.2;
+      const rect = el.parentElement.getBoundingClientRect();
+      // 仅在元素接近视口时应用
+      if (rect.bottom > 0 && rect.top < window.innerHeight) {
+        el.style.transform = `translateY(${scrollY * speed * -0.3}px)`;
+      }
+    });
+    // 同步更新阅读进度条
+    updateReadingProgress();
+    ticking = false;
+  }
+
+  /* ============ 阅读进度条 ============ */
+  const readingProgressBar = document.getElementById('readingProgressBar');
+  function updateReadingProgress() {
+    if (!readingProgressBar) return;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const scrolled = window.scrollY;
+    const percent = docHeight > 0 ? Math.min(100, Math.max(0, (scrolled / docHeight) * 100)) : 0;
+    readingProgressBar.style.height = percent + '%';
+  }
+  updateReadingProgress();
+  window.addEventListener('resize', updateReadingProgress);
+
+  window.addEventListener('scroll', () => {
+    lastScrollY = window.scrollY;
+    if (!ticking) {
+      requestAnimationFrame(updateParallax);
+      ticking = true;
+    }
+  });
+
+  /* ============ Identity 卡片 3D Tilt ============ */
+  const identityCard = document.getElementById('identityCard');
+  const identitySection = document.getElementById('identity');
+
+  identityCard.addEventListener('mousemove', (e) => {
+    const rect = identityCard.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    identityCard.style.transform = `perspective(1200px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`;
+  });
+  identityCard.addEventListener('mouseleave', () => {
+    identityCard.style.transform = 'perspective(1200px) rotateY(0deg) rotateX(0deg)';
+  });
+
+  /* ============ Section 3 卡片：鼠标跟随光斑（Apple TV 聚焦效果） ============ */
+  document.querySelectorAll('.door-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      card.style.setProperty('--mx', x + 'px');
+      card.style.setProperty('--my', y + 'px');
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.setProperty('--mx', '50%');
+      card.style.setProperty('--my', '50%');
+    });
+  });
+
+  /* ============ IntersectionObserver: 入场动画 ============ */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.2 });
+
+  observer.observe(identitySection);
+  observer.observe(document.getElementById('core'));
+  observer.observe(document.getElementById('footer'));
+
+  /* 项目展示区入场观察 + 卡片动画 */
+  const projectsSection = document.getElementById('projects');
+  const projectObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        // 逐个卡片错峰入场
+        const cards = entry.target.querySelectorAll('.vespera-project-card');
+        cards.forEach((card, i) => {
+          setTimeout(() => {
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+          }, 150 + i * 120);
+        });
+        projectObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  if (projectsSection) projectObserver.observe(projectsSection);
+
+  /* ============ Vespera 项目卡片：小预览自转 + 全屏 3D 交互 ============ */
+
+  // ---------- 卡片内小预览立方体：缓慢自转（微动效） ----------
+  document.querySelectorAll('[data-cube]').forEach(stage => {
+    const cube = stage.querySelector('.cube');
+    if (!cube) return;
+    let ry = -25;
+    let autoSpinRAF = null;
+    const apply = () => cube.style.setProperty('--ry', ry + 'deg');
+    apply();
+    const start = () => {
+      if (autoSpinRAF) return;
+      let last = performance.now();
+      const tick = (now) => {
+        const dt = (now - last) / 1000;
+        last = now;
+        ry += dt * 6; // 每秒约 6 度，缓慢
+        apply();
+        autoSpinRAF = requestAnimationFrame(tick);
+      };
+      autoSpinRAF = requestAnimationFrame(tick);
+    };
+    const stop = () => {
+      if (autoSpinRAF) { cancelAnimationFrame(autoSpinRAF); autoSpinRAF = null; }
+    };
+    setTimeout(start, 1500);
+    document.addEventListener('visibilitychange', () => {
+      document.hidden ? stop() : start();
+    });
+  });
+
+  // ---------- 全屏沉浸式 3D 展示层 ----------
+  const overlay = document.getElementById('cubeOverlay');
+  const overlayClose = document.getElementById('cubeOverlayClose');
+  const overlayStage = document.getElementById('cubeOverlayStage');
+  const overlayCube = document.getElementById('cubeOverlayCube');
+  const overlayNum = document.getElementById('cubeOverlayNum');
+  const overlayTitle = document.getElementById('cubeOverlayTitle');
+
+  // 三个项目的数据配置
+  const PROJECT_CONFIG = {
+    '1': {
+      theme: 'theme-starry',
+      num: '01',
+      title: '星空 · Starry Night',
+      // 25.jpg-28.jpg（4张），循环补齐 6 面
+      faces: ['25.jpg', '26.jpg', '27.jpg', '28.jpg', '25.jpg', '26.jpg']
+    },
+    '2': {
+      theme: 'theme-battle',
+      num: '02',
+      title: '坦克大战 · Battle City',
+      // 22.jpg-24.jpg（3张），循环补齐 6 面
+      faces: ['22.jpg', '23.jpg', '24.jpg', '22.jpg', '23.jpg', '24.jpg']
+    },
+    '3': {
+      theme: 'theme-particle',
+      num: '03',
+      title: '粒子交互 · Moon Particle',
+      // 29.jpg-33.jpg（5张），第 6 面复用第一张
+      faces: ['29.jpg', '30.jpg', '31.jpg', '32.jpg', '33.jpg', '29.jpg']
+    }
+  };
+
+  // 大立方体状态
+  let rx = -18, ry = -28, zoom = 1;
+  let isDragging = false;
+  let startX = 0, startY = 0, startRx = 0, startRy = 0;
+  // 惯性：记录最近移动速度
+  let velX = 0, velY = 0;
+  let lastMoveX = 0, lastMoveY = 0, lastMoveTime = 0;
+  let inertiaRAF = null;
+
+  const applyCubeTransform = () => {
+    overlayCube.style.setProperty('--rx', rx + 'deg');
+    overlayCube.style.setProperty('--ry', ry + 'deg');
+    overlayCube.style.setProperty('--zoom', zoom);
+  };
+
+  // 惯性滑动：松开鼠标后继续旋转并逐渐减速
+  const startInertia = () => {
+    const decay = 0.94; // 衰减系数
+    const tick = () => {
+      if (Math.abs(velX) < 0.05 && Math.abs(velY) < 0.05) {
+        velX = 0; velY = 0;
+        inertiaRAF = null;
+        return;
+      }
+      ry += velY;
+      rx += velX;
+      // 限制 X 轴避免翻转过头
+      rx = Math.max(-89, Math.min(89, rx));
+      velX *= decay;
+      velY *= decay;
+      applyCubeTransform();
+      inertiaRAF = requestAnimationFrame(tick);
+    };
+    if (!inertiaRAF) inertiaRAF = requestAnimationFrame(tick);
+  };
+  const stopInertia = () => {
+    if (inertiaRAF) { cancelAnimationFrame(inertiaRAF); inertiaRAF = null; }
+  };
+
+  // 打开 overlay
+  const openOverlay = (projectKey) => {
+    const config = PROJECT_CONFIG[projectKey];
+    if (!config) return;
+    // 切换主题色类名（先清除旧的）
+    overlay.classList.remove('theme-starry', 'theme-battle', 'theme-particle');
+    overlay.classList.add(config.theme);
+    // 填充标题
+    overlayNum.textContent = config.num;
+    overlayTitle.textContent = config.title;
+    // 填充六面图片（顺序：front, back, right, left, top, bottom）
+    const faces = overlayCube.querySelectorAll('.cube-face');
+    faces.forEach((face, i) => {
+      face.style.backgroundImage = `url('${config.faces[i]}')`;
+    });
+    // 重置立方体状态
+    rx = -18; ry = -28; zoom = 1;
+    velX = 0; velY = 0;
+    stopInertia();
+    applyCubeTransform();
+    // 显示 overlay
+    overlay.classList.add('active');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  };
+
+  // 关闭 overlay
+  const closeOverlay = () => {
+    overlay.classList.remove('active');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    stopInertia();
+    isDragging = false;
+    overlayCube.classList.remove('dragging');
+  };
+
+  // 卡片点击 → 打开 overlay
+  document.querySelectorAll('.vespera-project-card').forEach(card => {
+    card.addEventListener('click', (e) => {
+      const key = card.getAttribute('data-project');
+      if (key) openOverlay(key);
+    });
+  });
+  // 关闭按钮
+  overlayClose.addEventListener('click', closeOverlay);
+  // 点击背景空白处关闭
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay || e.target.classList.contains('cube-overlay-bg')) closeOverlay();
+  });
+  // ESC 关闭
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && overlay.classList.contains('active')) closeOverlay();
+  });
+
+  // ---------- 大立方体拖拽旋转（mousemove 计算） ----------
+  overlayStage.addEventListener('mousedown', (e) => {
+    isDragging = true;
+    stopInertia();
+    overlayCube.classList.add('dragging');
+    startX = e.clientX;
+    startY = e.clientY;
+    startRx = rx;
+    startRy = ry;
+    lastMoveX = e.clientX;
+    lastMoveY = e.clientY;
+    lastMoveTime = performance.now();
+    velX = 0; velY = 0;
+    e.preventDefault();
+  });
+  window.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    ry = startRy + dx * 0.5;
+    rx = startRx - dy * 0.5;
+    rx = Math.max(-89, Math.min(89, rx));
+    // 计算瞬时速度（用于惯性）
+    const now = performance.now();
+    const dt = now - lastMoveTime;
+    if (dt > 0) {
+      // 速度 = 像素位移 / 时间，转换为每帧角度增量（约 16ms/帧）
+      velY = ((e.clientX - lastMoveX) * 0.5) * (16 / dt);
+      velX = (-(e.clientY - lastMoveY) * 0.5) * (16 / dt);
+    }
+    lastMoveX = e.clientX;
+    lastMoveY = e.clientY;
+    lastMoveTime = now;
+    applyCubeTransform();
+  });
+  window.addEventListener('mouseup', () => {
+    if (!isDragging) return;
+    isDragging = false;
+    overlayCube.classList.remove('dragging');
+    // 松开后启动惯性滑动
+    startInertia();
+  });
+
+  // ---------- 触摸拖拽（移动端） ----------
+  overlayStage.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) return;
+    isDragging = true;
+    stopInertia();
+    overlayCube.classList.add('dragging');
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    startRx = rx;
+    startRy = ry;
+    lastMoveX = startX;
+    lastMoveY = startY;
+    lastMoveTime = performance.now();
+    velX = 0; velY = 0;
+  }, { passive: true });
+  overlayStage.addEventListener('touchmove', (e) => {
+    if (!isDragging || e.touches.length !== 1) return;
+    const cx = e.touches[0].clientX;
+    const cy = e.touches[0].clientY;
+    const dx = cx - startX;
+    const dy = cy - startY;
+    ry = startRy + dx * 0.5;
+    rx = startRx - dy * 0.5;
+    rx = Math.max(-89, Math.min(89, rx));
+    const now = performance.now();
+    const dt = now - lastMoveTime;
+    if (dt > 0) {
+      velY = ((cx - lastMoveX) * 0.5) * (16 / dt);
+      velX = (-(cy - lastMoveY) * 0.5) * (16 / dt);
+    }
+    lastMoveX = cx;
+    lastMoveY = cy;
+    lastMoveTime = now;
+    applyCubeTransform();
+    e.preventDefault();
+  }, { passive: false });
+  overlayStage.addEventListener('touchend', () => {
+    if (!isDragging) return;
+    isDragging = false;
+    overlayCube.classList.remove('dragging');
+    startInertia();
+  });
+
+  // ---------- 滚轮缩放（调整 translateZ 等价的 scale） ----------
+  overlay.addEventListener('wheel', (e) => {
+    if (!overlay.classList.contains('active')) return;
+    e.preventDefault();
+    // 向上滚（deltaY < 0）放大，向下滚缩小
+    zoom += -e.deltaY * 0.0015;
+    zoom = Math.max(0.5, Math.min(1.8, zoom)); // 限制缩放范围
+    applyCubeTransform();
+  }, { passive: false });
+
+  /* ============ 打字机效果 ============ */
+  const quoteEl = document.getElementById('quote');
+  const quoteText = '对这个世界永远保持好奇与敬畏。';
+  let typeIndex = 0;
+  let typeStarted = false;
+
+  function typeWriter() {
+    if (typeIndex < quoteText.length) {
+      const char = quoteText[typeIndex];
+      const cursor = quoteEl.querySelector('.cursor');
+      const textNode = document.createTextNode(char);
+      quoteEl.insertBefore(textNode, cursor);
+      typeIndex++;
+      setTimeout(typeWriter, 120);
+    } else {
+      const cursor = quoteEl.querySelector('.cursor');
+      if (cursor) cursor.remove();
+    }
+  }
+
+  const quoteObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !typeStarted) {
+        typeStarted = true;
+        setTimeout(typeWriter, 600);
+      }
+    });
+  }, { threshold: 0.5 });
+  quoteObserver.observe(quoteEl);
+
+  /* ============ 灯箱 ============ */
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxClose = document.getElementById('lightboxClose');
+
+  // 抽象出可复用的打开灯箱函数
+  function openLightbox(src) {
+    lightboxImg.src = src;
+    lightbox.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  document.querySelectorAll('.gallery img').forEach(img => {
+    img.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openLightbox(img.src);
+    });
+  });
+
+  function closeLightbox() {
+    lightbox.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lightbox.classList.contains('active')) closeLightbox();
+  });
+
+  /* ============ More Works：3D 旋转木马交互 ============ */
+  const mwCarousel = document.getElementById('mwCarousel');
+  const mwStage = document.getElementById('mwStage');
+  const mwSection = document.getElementById('moreWorks');
+  const mwGrid = document.getElementById('mwGrid');
+  const mwReflection = document.getElementById('mwReflection');
+  const mwFocusInfo = document.getElementById('mwFocusInfo');
+  const mwFocusNum = document.getElementById('mwFocusNum');
+  const mwFocusTitle = document.getElementById('mwFocusTitle');
+  const mwFocusSub = document.getElementById('mwFocusSub');
+
+  if (mwCarousel) {
+    const cards = Array.from(mwCarousel.querySelectorAll('.mw-card3d'));
+    const N = cards.length; // 卡片数量
+    // 每张卡片之间的角度间隔
+    const stepAngle = 360 / N;
+    // 环形半径：根据卡片数量与宽度计算（保证卡片不重叠）
+    const radius = window.matchMedia('(max-width: 768px)').matches ? 220 : 340;
+
+    // 初始化每张卡片的角度位置
+    cards.forEach((card, i) => {
+      card.style.setProperty('--angle', (i * stepAngle) + 'deg');
+      card.style.setProperty('--radius', radius + 'px');
+    });
+
+    // 当前旋转角度（木马整体）
+    let rotation = 0;
+    // 自动巡航速度（度/秒）：缓慢优雅，符合理性主题
+    const autoSpeed = 3;
+    // 惯性速度
+    let velocity = 0;
+    let isDragging = false;
+    let startX = 0;
+    let startRotation = 0;
+    let lastX = 0;
+    let lastTime = 0;
+    let autoPlay = true;
+    let rafId = null;
+    // 滚轮是否悬停在舞台内（解决滚轮冲突：仅容器内拦截）
+    let wheelInside = false;
+    // 拖拽位移记录（用于区分点击与拖拽）
+    let dragDistance = 0;
+
+    const applyRotation = () => {
+      mwCarousel.style.setProperty('--rotation', rotation + 'deg');
+    };
+
+    // 计算当前正前方（C位）卡片的索引
+    const getFocusIndex = () => {
+      let idx = Math.round(-rotation / stepAngle) % N;
+      if (idx < 0) idx += N;
+      return idx;
+    };
+
+    // 卡片数据（用于聚焦信息显示与倒影）
+    const cardData = cards.map(card => {
+      const img = card.querySelector('.mw-card3d-img');
+      const num = card.querySelector('.mw-card3d-num');
+      const title = card.querySelector('.mw-card3d-title');
+      const sub = card.querySelector('.mw-card3d-sub');
+      return {
+        card,
+        src: card.getAttribute('data-mw-src'),
+        num: num ? num.textContent : '',
+        title: title ? title.textContent : '',
+        sub: sub ? sub.textContent : ''
+      };
+    });
+
+    // 更新聚焦状态：高亮 C 位卡片，更新信息区与倒影
+    const updateFocus = () => {
+      const idx = getFocusIndex();
+      const data = cardData[idx];
+      cardData.forEach((d, i) => {
+        d.card.classList.toggle('is-focus', i === idx);
+      });
+      mwFocusNum.textContent = data.num;
+      mwFocusTitle.textContent = data.title;
+      mwFocusSub.textContent = data.sub;
+      mwFocusInfo.classList.add('visible');
+      mwReflection.innerHTML = `<img src="${data.src}" alt="">`;
+    };
+
+    // 主动画循环：自动巡航 + 惯性
+    const tick = () => {
+      if (!isDragging) {
+        if (Math.abs(velocity) > 0.05) {
+          // 惯性滑行，逐渐减速
+          rotation += velocity;
+          velocity *= 0.94; // 衰减
+          applyRotation();
+          updateFocus();
+        } else if (autoPlay) {
+          // 自动巡航：缓慢旋转
+          rotation += autoSpeed / 60;
+          velocity = 0;
+          applyRotation();
+          updateFocus();
+        }
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+
+    // 停止自动巡航（用户交互时）
+    const pauseAuto = () => {
+      autoPlay = false;
+      clearTimeout(mwCarousel._autoTimer);
+      mwCarousel._autoTimer = setTimeout(() => { autoPlay = true; }, 3500);
+    };
+
+    // ---------- 拖拽旋转（含惯性） ----------
+    mwStage.addEventListener('mousedown', (e) => {
+      isDragging = true;
+      autoPlay = false;
+      velocity = 0;
+      dragDistance = 0;
+      mwCarousel.classList.add('dragging');
+      startX = e.clientX;
+      startRotation = rotation;
+      lastX = e.clientX;
+      lastTime = performance.now();
+      e.preventDefault();
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - startX;
+      dragDistance = Math.abs(dx);
+      rotation = startRotation + dx * 0.4;
+      applyRotation();
+      updateFocus();
+      const now = performance.now();
+      const dt = now - lastTime;
+      if (dt > 0) {
+        velocity = ((e.clientX - lastX) * 0.4) * (16 / dt);
+      }
+      lastX = e.clientX;
+      lastTime = now;
+    });
+    window.addEventListener('mouseup', () => {
+      if (!isDragging) return;
+      isDragging = false;
+      mwCarousel.classList.remove('dragging');
+      pauseAuto();
+    });
+
+    // ---------- 触摸拖拽（移动端） ----------
+    mwStage.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) return;
+      isDragging = true;
+      autoPlay = false;
+      velocity = 0;
+      dragDistance = 0;
+      mwCarousel.classList.add('dragging');
+      startX = e.touches[0].clientX;
+      startRotation = rotation;
+      lastX = startX;
+      lastTime = performance.now();
+    }, { passive: true });
+    mwStage.addEventListener('touchmove', (e) => {
+      if (!isDragging || e.touches.length !== 1) return;
+      const cx = e.touches[0].clientX;
+      const dx = cx - startX;
+      dragDistance = Math.abs(dx);
+      rotation = startRotation + dx * 0.4;
+      applyRotation();
+      updateFocus();
+      const now = performance.now();
+      const dt = now - lastTime;
+      if (dt > 0) {
+        velocity = ((cx - lastX) * 0.4) * (16 / dt);
+      }
+      lastX = cx;
+      lastTime = now;
+      e.preventDefault();
+    }, { passive: false });
+    mwStage.addEventListener('touchend', () => {
+      if (!isDragging) return;
+      isDragging = false;
+      mwCarousel.classList.remove('dragging');
+      pauseAuto();
+    });
+
+    // ---------- 滚轮控制：仅悬停在舞台内时拦截，避免全局冲突 ----------
+    mwStage.addEventListener('mouseenter', () => { wheelInside = true; });
+    mwStage.addEventListener('mouseleave', () => { wheelInside = false; });
+    mwStage.addEventListener('wheel', (e) => {
+      if (!wheelInside) return; // 鼠标不在容器内，不拦截，正常滚动页面
+      e.preventDefault();
+      autoPlay = false;
+      velocity = 0;
+      rotation += e.deltaY * 0.15;
+      applyRotation();
+      updateFocus();
+      pauseAuto();
+    }, { passive: false });
+
+    // ---------- 点击卡片查看大图（Lightbox） ----------
+    // 区分拖拽与点击：拖拽位移超过 6px 视为拖拽，不触发查看
+    cards.forEach((card, i) => {
+      card.addEventListener('click', (e) => {
+        if (dragDistance > 6) return; // 拖拽中，忽略点击
+        e.stopPropagation();
+        const src = card.getAttribute('data-mw-src');
+        if (src && typeof openLightbox === 'function') {
+          openLightbox(src);
+        }
+      });
+    });
+
+    // ---------- 鼠标视差：网格背景轻微偏移 ----------
+    let parallaxRAF = null;
+    mwSection.addEventListener('mousemove', (e) => {
+      if (parallaxRAF) return;
+      parallaxRAF = requestAnimationFrame(() => {
+        const rect = mwSection.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        mwGrid.style.transform = `translate(${x * -24}px, ${y * -24}px)`;
+        parallaxRAF = null;
+      });
+    });
+
+    // ---------- 板块可见时启动动画，不可见时暂停（性能优化） ----------
+    const mwObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          if (!rafId) {
+            updateFocus();
+            rafId = requestAnimationFrame(tick);
+          }
+        } else {
+          if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        }
+      });
+    }, { threshold: 0.05 });
+    mwObserver.observe(mwSection);
+
+    // 页面不可见时暂停
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      } else {
+        const rect = mwSection.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0 && !rafId) {
+          rafId = requestAnimationFrame(tick);
+        }
+      }
+    });
+
+    // 初始化首次聚焦
+    updateFocus();
+    applyRotation();
+  }
+
+  /* ============ Footer 星空 ============ */
+  const footerStars = document.getElementById('footerStars');
+  const fsCtx = footerStars.getContext('2d');
+  let fStars = [];
+
+  function resizeFooterStars() {
+    footerStars.width = footerStars.offsetWidth;
+    footerStars.height = footerStars.offsetHeight;
+  }
+  resizeFooterStars();
+  window.addEventListener('resize', () => {
+    resizeFooterStars();
+    initFooterStars();
+  });
+
+  function initFooterStars() {
+    fStars = [];
+    const count = Math.floor((footerStars.width * footerStars.height) / 6000);
+    for (let i = 0; i < count; i++) {
+      fStars.push({
+        x: Math.random() * footerStars.width,
+        y: Math.random() * footerStars.height,
+        r: Math.random() * 1.5 + 0.3,
+        opacity: Math.random() * 0.8 + 0.2,
+        twinkle: Math.random() * Math.PI * 2,
+        speed: Math.random() * 0.05 + 0.01,
+        // 围绕logo旋转的角度与半径
+        angle: Math.random() * Math.PI * 2,
+        radius: Math.random() * 250 + 80,
+        cx: footerStars.width / 2,
+        cy: footerStars.height / 2,
+        orbit: Math.random() > 0.6
+      });
+    }
+  }
+  initFooterStars();
+
+  function drawFooterStars() {
+    fsCtx.clearRect(0, 0, footerStars.width, footerStars.height);
+    const time = Date.now() * 0.001;
+
+    fStars.forEach(s => {
+      let x = s.x, y = s.y;
+      if (s.orbit) {
+        s.angle += s.speed * 0.01;
+        x = s.cx + Math.cos(s.angle) * s.radius;
+        y = s.cy + Math.sin(s.angle) * s.radius;
+      } else {
+        // 缓慢下落
+        s.y += s.speed;
+        if (s.y > footerStars.height) {
+          s.y = -5;
+          s.x = Math.random() * footerStars.width;
+        }
+        x = s.x; y = s.y;
+      }
+
+      const tw = (Math.sin(time * 1.5 + s.twinkle) + 1) / 2 * 0.6 + 0.3;
+      const op = Math.min(1, s.opacity * tw);
+
+      fsCtx.beginPath();
+      fsCtx.arc(x, y, s.r, 0, Math.PI * 2);
+      fsCtx.fillStyle = `rgba(197, 160, 101, ${op * 0.7})`;
+      fsCtx.shadowBlur = 4;
+      fsCtx.shadowColor = 'rgba(197, 160, 101, 0.6)';
+      fsCtx.fill();
+      fsCtx.shadowBlur = 0;
+    });
+
+    requestAnimationFrame(drawFooterStars);
+  }
+  drawFooterStars();
+
+  /* ============ 卡片内容预览（移动端强制显示） ============ */
+  // 在小屏幕上，悬停不可用，所以点击切换
+  if (window.matchMedia('(max-width: 768px)').matches) {
+    document.querySelectorAll('.door-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.door-card').forEach(c => c.classList.remove('mobile-active'));
+        card.classList.add('mobile-active');
+      });
+    });
+  }
+
+  /* ============ 减少动画偏好 ============ */
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.light-blob, .avatar-ring, .logo-container').forEach(el => {
+      el.style.animation = 'none';
+    });
+  }
+
+  /* ============ 思想档案室：贴纸拖拽 + 展开 + 自动归位 ============ */
+  const thoughtSection = document.getElementById('thoughtArchive');
+  const thoughtBoard = document.getElementById('thoughtBoard');
+
+  if (thoughtSection && thoughtBoard) {
+    const stickers = Array.from(thoughtBoard.querySelectorAll('.thought-sticker'));
+
+    // 贴纸原始位置配置（百分比，相对于软木板尺寸）
+    const stickerConfig = {
+      hero:    { x: 5,  y: 8,  rot: -5 },  // 左上
+      mystic:  { x: 68, y: 4,  rot: 4 },   // 右上
+      life:    { x: 30, y: 35, rot: -2 },  // 中心
+      philo:   { x: 4,  y: 62, rot: 3 },   // 左下
+      poetry:  { x: 70, y: 58, rot: -4 }   // 右下
+    };
+
+    // 计算每张贴纸的原始 px 位置
+    function computeOriginalPositions() {
+      const rect = thoughtBoard.getBoundingClientRect();
+      stickers.forEach(sticker => {
+        const key = sticker.dataset.sticker;
+        const cfg = stickerConfig[key];
+        if (!cfg) return;
+        sticker._originX = (cfg.x / 100) * rect.width;
+        sticker._originY = (cfg.y / 100) * rect.height;
+        sticker._rot = cfg.rot;
+        // 设置 CSS 变量供入场动画使用
+        sticker.style.setProperty('--tx', sticker._originX + 'px');
+        sticker.style.setProperty('--ty', sticker._originY + 'px');
+        sticker.style.setProperty('--rot', cfg.rot + 'deg');
+      });
+    }
+
+    // 应用位置（translate + rotate + scale）
+    function applyPosition(sticker, x, y, scale) {
+      const sc = scale == null ? 1 : scale;
+      sticker.style.transform = `translate(${x}px, ${y}px) rotate(${sticker._rot || 0}deg) scale(${sc})`;
+    }
+
+    // 读取当前 transform 中的位移
+    function getCurrentPosition(sticker) {
+      const t = window.getComputedStyle(sticker).transform;
+      const m = t.match(/matrix\(([^)]+)\)/);
+      if (m) {
+        const v = m[1].split(',').map(Number);
+        return { x: v[4], y: v[5] };
+      }
+      return { x: sticker._originX || 0, y: sticker._originY || 0 };
+    }
+
+    // 动态设置展开的 max-height（根据内容 + 背景板剩余空间自适应）
+    function updateExpandHeight(sticker) {
+      const panel = sticker.querySelector('.sticker-expand-panel');
+      if (!panel) return;
+      // 先临时设置一个较大值测量内容
+      panel.style.maxHeight = 'none';
+      const contentH = panel.scrollHeight;
+      // 计算贴纸在软木板中的剩余垂直空间
+      const bRect = thoughtBoard.getBoundingClientRect();
+      const sRect = sticker.getBoundingClientRect();
+      const stickerBottomInBoard = (sRect.bottom - bRect.top);
+      const remainSpace = bRect.height - stickerBottomInBoard;
+      // 最终高度：内容高度，但不超过板内剩余空间的合理最大值
+      const finalH = Math.min(contentH + 44, Math.max(220, remainSpace - 12), 360);
+      panel.style.maxHeight = '';
+      sticker._targetMaxHeight = finalH + 'px';
+    }
+
+    // 关闭所有展开
+    function closeAllExpanded() {
+      stickers.forEach(s => {
+        s.classList.remove('expanded');
+        s.style.zIndex = '';
+        const p = s.querySelector('.sticker-expand-panel');
+        if (p) p.style.maxHeight = '';
+      });
+      thoughtBoard.classList.remove('has-expanded');
+    }
+
+    // 归位所有贴纸（0.8s 平滑动画）
+    function resetAllStickers() {
+      stickers.forEach(sticker => {
+        sticker.classList.add('resetting');
+        sticker.classList.remove('expanded');
+        sticker.style.zIndex = '';
+        const p = sticker.querySelector('.sticker-expand-panel');
+        if (p) p.style.maxHeight = '';
+        applyPosition(sticker, sticker._originX, sticker._originY, 1);
+        setTimeout(() => sticker.classList.remove('resetting'), 820);
+      });
+      thoughtBoard.classList.remove('has-expanded');
+    }
+
+    // 拖拽逻辑（pointer events，兼容鼠标/触摸/笔）
+    let activeSticker = null;
+    let dragStartX = 0, dragStartY = 0;
+    let stickerStartX = 0, stickerStartY = 0;
+    let dragDistance = 0;
+    let pointerDownTime = 0;
+
+    stickers.forEach(sticker => {
+      sticker.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        e.preventDefault();
+        // 移除入场动画类，确保 inline transform 立即生效
+        sticker.classList.remove('entrance');
+        activeSticker = sticker;
+        dragDistance = 0;
+        pointerDownTime = performance.now();
+        sticker._didDrag = false;
+        const pos = getCurrentPosition(sticker);
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+        stickerStartX = pos.x;
+        stickerStartY = pos.y;
+        try { sticker.setPointerCapture(e.pointerId); } catch (err) {}
+        sticker.classList.add('dragging');
+        sticker._isDragging = false;
+        // 拖拽时轻微放大
+        applyPosition(sticker, pos.x, pos.y, 1.06);
+      });
+
+      sticker.addEventListener('pointermove', (e) => {
+        if (activeSticker !== sticker) return;
+        const dx = e.clientX - dragStartX;
+        const dy = e.clientY - dragStartY;
+        dragDistance = Math.sqrt(dx * dx + dy * dy);
+        if (dragDistance > 5) {
+          sticker._isDragging = true;
+          sticker._didDrag = true;
+        }
+        if (sticker._isDragging) {
+          applyPosition(sticker, stickerStartX + dx, stickerStartY + dy, 1.06);
+        }
+      });
+
+      const finishDrag = (e) => {
+        if (activeSticker !== sticker) return;
+        try { if (e.pointerId != null) sticker.releasePointerCapture(e.pointerId); } catch (err) {}
+        sticker.classList.remove('dragging');
+        const pos = getCurrentPosition(sticker);
+        applyPosition(sticker, pos.x, pos.y, 1);
+        activeSticker = null;
+        sticker._isDragging = false;
+      };
+
+      sticker.addEventListener('pointerup', finishDrag);
+      sticker.addEventListener('pointercancel', finishDrag);
+
+      // click 事件处理展开（pointer 拖拽后不触发，避免冲突）
+      sticker.addEventListener('click', (e) => {
+        if (sticker._didDrag) {
+          sticker._didDrag = false;
+          return;
+        }
+        const wasExpanded = sticker.classList.contains('expanded');
+        closeAllExpanded();
+        if (!wasExpanded) {
+          // 先应用展开类，再设置动态 max-height
+          sticker.classList.add('expanded');
+          thoughtBoard.classList.add('has-expanded');
+          // 下一帧：测量并应用精确高度，让抽屉平滑展开到内容高度
+          requestAnimationFrame(() => {
+            updateExpandHeight(sticker);
+            const panel = sticker.querySelector('.sticker-expand-panel');
+            if (panel && sticker._targetMaxHeight) {
+              panel.style.maxHeight = sticker._targetMaxHeight;
+            }
+            // 把已展开贴纸提升层级，但不超过 50，以便其他贴纸能覆盖它形成真实遮挡关系
+            sticker.style.zIndex = 40;
+          });
+        }
+      });
+    });
+
+    // 自动归位：板块完全离开视口时触发
+    const thoughtLeaveObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) {
+          resetAllStickers();
+        }
+      });
+    }, { threshold: 0 });
+    thoughtLeaveObserver.observe(thoughtSection);
+
+    // 入场动画：板块进入视口时触发
+    const thoughtEntryObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          thoughtSection.classList.add('visible');
+          // 添加 entrance 类启动入场动画，结束后移除让 inline transform 生效
+          stickers.forEach(sticker => {
+            sticker.classList.add('entrance');
+            sticker.addEventListener('animationend', () => {
+              sticker.classList.remove('entrance');
+            }, { once: true });
+          });
+          // 后备：1.8s 后确保移除 entrance 类
+          setTimeout(() => {
+            stickers.forEach(sticker => sticker.classList.remove('entrance'));
+          }, 1800);
+          thoughtEntryObserver.unobserve(thoughtSection);
+        }
+      });
+    }, { threshold: 0.12 });
+    thoughtEntryObserver.observe(thoughtSection);
+
+    // 响应式：软木板尺寸变化时重新计算原位
+    let resizeTimer = null;
+    const resizeObserver = new ResizeObserver(() => {
+      const oldOrigins = stickers.map(s => ({ x: s._originX, y: s._originY }));
+      computeOriginalPositions();
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        stickers.forEach((sticker, i) => {
+          if (!sticker._isDragging && activeSticker !== sticker) {
+            const current = getCurrentPosition(sticker);
+            const wasAtOrigin =
+              Math.abs(current.x - oldOrigins[i].x) < 12 &&
+              Math.abs(current.y - oldOrigins[i].y) < 12;
+            if (wasAtOrigin) {
+              sticker.classList.add('resetting');
+              applyPosition(sticker, sticker._originX, sticker._originY, 1);
+              setTimeout(() => sticker.classList.remove('resetting'), 820);
+            }
+          }
+        });
+      }, 120);
+    });
+    resizeObserver.observe(thoughtBoard);
+
+    // ESC 关闭展开
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAllExpanded();
+    });
+
+    // 点击软木板空白处关闭展开
+    thoughtBoard.addEventListener('click', (e) => {
+      if (e.target === thoughtBoard) closeAllExpanded();
+    });
+
+    // 初始化
+    computeOriginalPositions();
+    stickers.forEach(sticker => {
+      applyPosition(sticker, sticker._originX, sticker._originY, 1);
+    });
+  }
+
+})();
+
+/* ============================================
+   自定义十字准星光标交互逻辑
+   ============================================ */
+(function() {
+  const cursor = document.getElementById('customCursor');
+  if (!cursor) return;
+
+  // 触屏设备不启用自定义光标
+  if (window.matchMedia('(hover: none), (pointer: coarse)').matches) {
+    cursor.style.display = 'none';
+    return;
+  }
+
+  // 鼠标设备：通过 class 隐藏系统光标（兼容不报告 hover 能力的环境）
+  document.documentElement.classList.add('cursor-none');
+
+  let mouseX = window.innerWidth / 2;
+  let mouseY = window.innerHeight / 2;
+  let rafId = null;
+  let visible = false;
+
+  // 使用 translate3d 更新位置（GPU 加速，避免卡顿）
+  function updatePosition() {
+    cursor.style.transform = 'translate3d(' + mouseX + 'px, ' + mouseY + 'px, 0)';
+    rafId = null;
+  }
+
+  // 跟随鼠标移动
+  document.addEventListener('mousemove', function(e) {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    if (!visible) {
+      visible = true;
+      cursor.classList.remove('is-hidden');
+    }
+    if (!rafId) {
+      rafId = requestAnimationFrame(updatePosition);
+    }
+  }, { passive: true });
+
+  // 鼠标离开窗口时隐藏
+  document.documentElement.addEventListener('mouseleave', function() {
+    cursor.classList.add('is-hidden');
+    visible = false;
+  });
+  document.documentElement.addEventListener('mouseenter', function() {
+    if (!visible) {
+      visible = true;
+      cursor.classList.remove('is-hidden');
+    }
+  });
+
+  // hover 可交互元素时旋转 45° + 放大
+  const hoverSelector = 'a, button, input, textarea, select, label, [role="button"], [onclick], .card, .portfolio-card, .project-card, .thought-sticker, .mw-card, .honor-card, .more-works-card, .archive-card';
+
+  document.addEventListener('mouseover', function(e) {
+    if (e.target.closest(hoverSelector)) {
+      cursor.classList.add('is-hover');
+    }
+  });
+  document.addEventListener('mouseout', function(e) {
+    if (e.target.closest(hoverSelector)) {
+      cursor.classList.remove('is-hover');
+    }
+  });
+
+  // 鼠标按下/抬起反馈
+  document.addEventListener('mousedown', function() {
+    cursor.classList.add('is-down');
+  });
+  document.addEventListener('mouseup', function() {
+    cursor.classList.remove('is-down');
+  });
+
+  // 初始化位置
+  cursor.style.transform = 'translate3d(' + mouseX + 'px, ' + mouseY + 'px, 0)';
+})();
+</script>
+</body>
+</html>
